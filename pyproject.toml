@@ -13,14 +13,17 @@ dependencies = [
     "python-jose[cryptography]",
     "passlib[bcrypt]",
     "python-multipart",
+
     "sqlalchemy",
+    "sqlmodel",
+    "psycopg2-binary",
     "pandas",
     "certifi",
+    "pyarrow",
     "numpy",
     "matplotlib",
     "seaborn",
     "jupyter",
-    "pyarrow",
     "scikit-learn",
     "joblib",
     "openai-agents>=0.19.4,<0.20",
@@ -34,3 +37,15 @@ dev = [
     "httpx",
     "ruff"
 ]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+ignore = ["B008"]
+
+[tool.pyrefly]
+search-path = ["."]
