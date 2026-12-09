@@ -8,6 +8,7 @@ dependencies = [
     "fastapi",
     "uvicorn[standard]",
     "pydantic",
+    "email-validator",
     "pydantic-settings",
     "python-jose[cryptography]",
     "passlib[bcrypt]",
@@ -23,6 +24,8 @@ dependencies = [
     "scikit-learn",
     "joblib",
     "openai-agents>=0.19.4,<0.20",
+    "requests",
+    "python-dotenv",
 ]
 
 [project.optional-dependencies]

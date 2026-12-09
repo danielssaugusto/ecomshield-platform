@@ -20,6 +20,11 @@ def load_model():
     return joblib.load(MODEL_PATH)
 
 
+def preload_model() -> None:
+    """Load the classifier during application startup."""
+    load_model()
+
+
 @router.post("/classify", response_model=ClassifyResponse)
 def classify(payload: ClassifyRequest, _: User = Depends(get_current_user)) -> ClassifyResponse:
     try:

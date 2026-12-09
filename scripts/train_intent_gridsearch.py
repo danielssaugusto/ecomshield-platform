@@ -108,19 +108,28 @@ def main() -> None:
     plt.close()
 
     args.report.write_text(
-        f"""# TP4 - Classificador de intenções\n\n"
-        f"- Pipeline: TF-IDF (1-2 gramas) + LogisticRegression\n"
-        f"- Dados: {len(train):,} treino/validação e {len(test):,} teste\n"
-        f"- GridSearchCV: 3 folds, métrica macro F1\n"
-        f"- Parâmetros pesquisados: `tfidf__min_df` = [1, 2, 3]; `classifier__C` = [0.5, 1.0, 2.0]\n"
-        f"- Melhores parâmetros: `{search.best_params_}`\n"
-        f"- Melhor macro F1 de validação cruzada: {search.best_score_:.4f}\n\n"
-        f"## Teste isolado\n\n"
-        f"| Modelo | Accuracy | Macro F1 | ROC-AUC OvR macro |\n| --- | ---: | ---: | ---: |\n"
-        f"| Baseline (classe mais frequente) | {baseline['accuracy']:.4f} | {baseline['macro_f1']:.4f} | N/A |\n"
-        f"| Modelo ajustado | {tuned['accuracy']:.4f} | {tuned['macro_f1']:.4f} | {tuned['roc_auc_ovr_macro']:.4f} |\n\n"
-        f"O ganho de macro F1 sobre a baseline foi {tuned['macro_f1'] - baseline['macro_f1']:.4f}. A matriz de confusão está em `matriz_confusao.png`; as métricas por classe estão em `tp4_intent_evaluation.json`.\n\n"
-        f"## Limitação\n\n{result['limitation']}\n""",
+        f"""# TP4 - Classificador de intenções
+
+- Pipeline: TF-IDF (1-2 gramas) + LogisticRegression
+- Dados: {len(train):,} treino/validação e {len(test):,} teste
+- GridSearchCV: 3 folds, métrica macro F1
+- Parâmetros pesquisados: `tfidf__min_df` = [1, 2, 3]; `classifier__C` = [0.5, 1.0, 2.0]
+- Melhores parâmetros: `{search.best_params_}`
+- Melhor macro F1 de validação cruzada: {search.best_score_:.4f}
+
+## Teste isolado
+
+| Modelo | Accuracy | Macro F1 | ROC-AUC OvR macro |
+| --- | ---: | ---: | ---: |
+| Baseline (classe mais frequente) | {baseline['accuracy']:.4f} | {baseline['macro_f1']:.4f} | N/A |
+| Modelo ajustado | {tuned['accuracy']:.4f} | {tuned['macro_f1']:.4f} | {tuned['roc_auc_ovr_macro']:.4f} |
+
+O ganho de macro F1 sobre a baseline foi {tuned['macro_f1'] - baseline['macro_f1']:.4f}. A matriz de confusão está em `matriz_confusao.png`; as métricas por classe estão em `tp4_intent_evaluation.json`.
+
+## Limitação
+
+{result['limitation']}
+""",
         encoding="utf-8",
     )
     print(f"Modelo salvo em {args.model}; Macro F1={tuned['macro_f1']:.4f}; ROC-AUC={tuned['roc_auc_ovr_macro']:.4f}")
