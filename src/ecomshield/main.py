@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from ecomshield.db.database import create_tables
-from ecomshield.routers import auth, classify, orders
+from ecomshield.routers import auth, classify, faq, orders
 
 
 @asynccontextmanager
@@ -23,6 +23,7 @@ app = FastAPI(
 
 app.include_router(auth.router)
 app.include_router(classify.router)
+app.include_router(faq.router)
 app.include_router(orders.router)
 
 
