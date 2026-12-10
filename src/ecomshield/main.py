@@ -3,12 +3,15 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from ecomshield.db.database import create_tables
-from ecomshield.routers import auth, classify
+from ecomshield.routers import auth, classify, orders
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     create_tables()
+    # Fail fast instead of discovering a missing/corrupt model only after a
+    # customer request reaches /classify.
+    classify.preload_model()
     yield
 
 app = FastAPI(
@@ -20,6 +23,7 @@ app = FastAPI(
 
 app.include_router(auth.router)
 app.include_router(classify.router)
+app.include_router(orders.router)
 
 
 @app.get("/health", tags=["health"])
