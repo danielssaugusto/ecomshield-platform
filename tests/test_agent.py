@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 import pytest
 import requests
-from agents.items import ModelResponse
+from agents import ModelResponse
 from agents.models.interface import Model
 from agents.tool_context import ToolContext
 from agents.usage import Usage
