@@ -18,8 +18,9 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/token")
 
 
 def create_access_token(subject: str) -> str:
-    expires_at = datetime.now(timezone.utc) + timedelta(minutes=settings.access_token_expire_minutes)
-    return jwt.encode({"sub": subject, "exp": expires_at}, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)
+    now = datetime.now(timezone.utc)
+    expires_at = now + timedelta(minutes=settings.access_token_expire_minutes)
+    return jwt.encode({"sub": subject, "iat": now, "exp": expires_at}, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)
 
 
 def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)) -> User:

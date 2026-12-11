@@ -5,10 +5,12 @@ import uuid
 
 import pytest
 from fastapi.testclient import TestClient
+from jose import jwt
 from sqlmodel import Session, SQLModel, create_engine, select
 from sqlmodel.pool import StaticPool
 
 from src.app.auth import create_access_token, get_password_hash
+from src.app.config import settings
 from src.app.database import get_session
 from src.app.models import Prediction, RefundRequest, Review, User, UserRole
 from src.app.rate_limiter import auth_rate_limiter
@@ -281,3 +283,30 @@ def test_register_repeat_email_rejected(client):
     
     response_2 = client.post("/auth/register", json=payload)
     assert response_2.status_code in [400, 422, 409]
+
+
+def test_docs_and_openapi_disabled_when_expose_docs_false(client: TestClient, monkeypatch):
+    monkeypatch.setattr(settings, "EXPOSE_DOCS", False)
+    assert client.get("/docs").status_code == 404
+    assert client.get("/redoc", follow_redirects=False).status_code == 404
+    assert client.get("/openapi.json").status_code == 404
+
+
+def test_jwt_includes_iat_claim():
+    token = create_access_token(data={"sub": "user_iat"})
+    claims = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
+    assert "iat" in claims
+    assert "exp" in claims
+    assert claims["iat"] <= claims["exp"]
+
+
+def test_list_users_viewer_sees_only_self(client: TestClient, session: Session):
+    viewer = create_test_user(session, "viewer_only", "viewer_only@example.com")
+    create_test_user(session, "other_user", "other_user@example.com")
+    create_test_user(session, "admin_user", "admin_user@example.com", role=UserRole.admin)
+
+    resp = client.get("/users/", headers=get_auth_header(viewer.username))
+    assert resp.status_code == 200
+    rows = resp.json()
+    assert len(rows) == 1
+    assert rows[0]["username"] == "viewer_only"
