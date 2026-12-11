@@ -15,6 +15,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
 # Copy source code
 COPY src/ src/
 COPY frontend/ frontend/
+COPY models/bitext_intent_tfidf_logreg.joblib models/bitext_intent_tfidf_logreg.joblib
 COPY pyproject.toml .
 
 EXPOSE 8000

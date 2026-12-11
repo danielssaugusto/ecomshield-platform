@@ -12,7 +12,7 @@ Schemas (plain):      Token, TokenData, UserCreate, UserRead,
 from datetime import UTC, datetime
 from enum import Enum
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field as PydanticField, field_validator
 from sqlmodel import Field, Relationship, SQLModel
 
 # ──────────────────────────────────────────────────────────
@@ -155,12 +155,12 @@ class UserRead(BaseModel):
 # ── Review ────────────────────────────────────────────────
 
 class ReviewCreate(BaseModel):
-    product_name: str
-    review_title: str | None = None
-    review_text: str
-    overall_rating: int = Field(ge=1, le=5)
-    intent: str | None = None
-    sentiment: str | None = None
+    product_name: str = PydanticField(min_length=1, max_length=255)
+    review_title: str | None = PydanticField(default=None, max_length=255)
+    review_text: str = PydanticField(min_length=1, max_length=10_000)
+    overall_rating: int = PydanticField(ge=1, le=5)
+    intent: str | None = PydanticField(default=None, max_length=100)
+    sentiment: str | None = PydanticField(default=None, max_length=50)
 
     model_config = ConfigDict(extra="forbid")
 
@@ -196,9 +196,9 @@ class PredictionRead(BaseModel):
 # ── RefundRequest ─────────────────────────────────────────
 
 class RefundRequestCreate(BaseModel):
-    order_id: str
-    reason: str
-    amount: float = Field(ge=0.0)
+    order_id: str = PydanticField(min_length=1, max_length=100)
+    reason: str = PydanticField(min_length=1, max_length=2_000)
+    amount: float = PydanticField(ge=0.0, allow_inf_nan=False)
 
     model_config = ConfigDict(extra="forbid")
 
@@ -218,6 +218,13 @@ class RefundRequestRead(BaseModel):
 
 class RefundRequestUpdate(BaseModel):
     status: RefundStatus | None = None
-    reason: str | None = None
+    reason: str | None = PydanticField(default=None, min_length=1, max_length=2_000)
 
     model_config = ConfigDict(extra="forbid")
+
+    @field_validator("status", "reason")
+    @classmethod
+    def reject_explicit_null(cls, value):
+        if value is None:
+            raise ValueError("O campo não pode ser nulo")
+        return value

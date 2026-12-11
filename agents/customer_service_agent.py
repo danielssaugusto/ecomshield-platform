@@ -45,6 +45,12 @@ class OrderLookupInput(BaseModel):
     )
 
 
+class RefundLookupInput(BaseModel):
+    """Input for a customer-owned refund lookup in the main API."""
+
+    refund_id: int = Field(gt=0, description="Identificador numérico da solicitação de reembolso")
+
+
 class OrderHistoryInput(BaseModel):
     """Input for listing recent authenticated customer orders."""
 
@@ -119,6 +125,13 @@ async def lookup_order_status(payload: OrderLookupInput) -> str:
 
 
 @function_tool
+async def lookup_refund_status(payload: RefundLookupInput) -> str:
+    """Look up a refund by its numeric ID through the main API."""
+    _, body = _call_api("GET", f"/refunds/{payload.refund_id}")
+    return body
+
+
+@function_tool
 async def list_customer_orders(payload: OrderHistoryInput) -> str:
     """List recent orders owned by the authenticated customer."""
     ok, body = _call_api("GET", "/orders")
@@ -145,6 +158,7 @@ ALL_TOOLS = [
     lookup_order_status,
     list_customer_orders,
     lookup_faq_by_category,
+    lookup_refund_status,
 ]
 
 INSTRUCTIONS = """Você atende clientes de e-commerce em português. Seja conciso e educado.
@@ -152,6 +166,7 @@ Use classify_customer_intent para classificar pedidos de suporte.
 Use lookup_order_status quando o cliente informar uma referência de pedido (ex.: PED-001).
 Use list_customer_orders quando o cliente pedir histórico ou lista dos próprios pedidos.
 Use lookup_faq_by_category para políticas e dúvidas frequentes (entrega, reembolso, pagamento, pedido, conta).
+Use lookup_refund_status para consultar o reembolso quando houver ID numérico; está disponível na API principal.
 Não invente status, políticas ou dados que as ferramentas não retornarem."""
 
 # Padrão: modelo decide ferramentas automaticamente e produz resposta final em texto.
@@ -197,6 +212,14 @@ forced_order_lookup_agent = Agent(
     model_settings=ModelSettings(tool_choice="lookup_order_status"),
 )
 
+forced_refund_lookup_agent = Agent(
+    name="Consulta de reembolso E-ComShield",
+    instructions=INSTRUCTIONS,
+    tools=ALL_TOOLS,
+    tool_use_behavior="stop_on_first_tool",
+    model_settings=ModelSettings(tool_choice="lookup_refund_status"),
+)
+
 # TP5(b) sem stop_on_first_tool: força lookup_faq_by_category e depois gera resposta em linguagem natural.
 forced_faq_agent = Agent(
     name="Consulta de FAQ E-ComShield",
@@ -213,6 +236,7 @@ AGENTS_BY_MODE: dict[str, Agent] = {
     "force-classify": forced_classification_agent,
     "force-order-lookup": forced_order_lookup_agent,
     "force-faq": forced_faq_agent,
+    "force-refund-lookup": forced_refund_lookup_agent,
 }
 
 
