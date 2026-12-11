@@ -166,6 +166,20 @@ Com o servidor rodando localmente, acesse o frontend em <http://127.0.0.1:8000/>
 
 Os schemas de entrada usam Pydantic com `extra="forbid"`, recusando campos não previstos. As consultas usam SQLModel/SQLAlchemy. Recursos por ID e listagens são verificados por usuário para mitigar BOLA/IDOR. Isso **não** substitui uma tabela real de pedidos: `order_id` em reembolsos é um identificador informado na solicitação, sem validação contra um catálogo de pedidos nesta versão.
 
+As listagens da API principal limitam a página a 100 registros e exigem `skip`
+não negativo. Textos de avaliações e reembolsos têm limites de tamanho; valores
+de reembolso devem ser finitos e não negativos. A atualização de reembolso usa
+uma condição sobre a versão lida (`updated_at`) e retorna `409` quando outra
+operação já a alterou. O cliente deve atualizar os dados e decidir se repete a
+operação. Isso protege contra sobrescritas simultâneas nessa rota, mas não é
+garantia de integridade de pagamentos ou de idempotência de criação.
+
+Na superfície revisada não há API GraphQL, processamento XML ou recurso para
+buscar URLs fornecidas pelo cliente. Se forem adicionados, eles precisarão de
+controles próprios. O frontend já escapa valores ao gerar HTML; esse cuidado
+deve ser mantido para cada novo contexto de exibição. Esses controles e os
+testes locais não substituem uma avaliação de segurança completa nem um WAF.
+
 A autenticação usa senha com hash e JWT. Usuários desativados não conseguem fazer login nem reutilizar token. Com `ADMIN_BOOTSTRAP_PASSWORD` configurada, a inicialização cria o usuário `admin` apenas se ele ainda não existir; não existe senha padrão de administrador nem rotação automática de uma conta antiga. O middleware envia HSTS, `X-Frame-Options`, `X-Content-Type-Options` e CSP, além de CORS com allowlist. HSTS protege conexões HTTPS, não transforma HTTP local em TLS.
 
 ### Limite de autenticação

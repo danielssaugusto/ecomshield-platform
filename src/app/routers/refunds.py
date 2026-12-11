@@ -1,6 +1,7 @@
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy import update
 from sqlmodel import Session, select
 
 from src.app.auth import get_current_user
@@ -37,8 +38,8 @@ def create_refund_request(
 
 @router.get("/", response_model=list[RefundRequestRead])
 def list_refund_requests(
-    skip: int = 0,
-    limit: int = 20,
+    skip: int = Query(default=0, ge=0),
+    limit: int = Query(default=20, ge=1, le=100),
     session: Session = Depends(get_session),
     current_user: User = Depends(get_current_user),
 ):
@@ -101,13 +102,24 @@ def update_refund_request(
         )
 
     update_fields = update_data.model_dump(exclude_unset=True)
-
-    for field, value in update_fields.items():
-        setattr(refund, field, value)
-
-    refund.updated_at = datetime.now(UTC)
-
-    session.add(refund)
+    if not update_fields:
+        return refund
+    # Only write if the record still matches the version read above. This
+    # prevents a concurrent update from silently replacing another decision.
+    previous_timestamp = refund.updated_at
+    now = datetime.now(UTC)
+    if previous_timestamp.tzinfo is None:
+        now = now.replace(tzinfo=None)
+    update_fields["updated_at"] = max(now, previous_timestamp + timedelta(microseconds=1))
+    result = session.execute(
+        update(RefundRequest)
+        .where(RefundRequest.id == refund_id, RefundRequest.updated_at == previous_timestamp)
+        .values(**update_fields)
+        .execution_options(synchronize_session=False)
+    )
+    if result.rowcount != 1:
+        session.rollback()
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Reembolso alterado por outra operação; atualize e tente novamente")
     session.commit()
     session.refresh(refund)
 
