@@ -5,6 +5,8 @@ class UserCreate(BaseModel):
     email: EmailStr
     password: str = Field(min_length=12, max_length=128)
 
+    model_config = ConfigDict(extra="forbid")
+
 
 class UserRead(BaseModel):
     id: int
@@ -21,6 +23,8 @@ class Token(BaseModel):
 class ClassifyRequest(BaseModel):
     text: str = Field(min_length=1, max_length=2_000)
 
+    model_config = ConfigDict(extra="forbid")
+
 
 class ClassifyResponse(BaseModel):
     intent: str
@@ -30,6 +34,8 @@ class ClassifyResponse(BaseModel):
 class OrderCreate(BaseModel):
     reference: str = Field(min_length=3, max_length=64)
     description: str = Field(min_length=1, max_length=2_000)
+
+    model_config = ConfigDict(extra="forbid")
 
 
 class OrderRead(OrderCreate):
@@ -41,6 +47,8 @@ class OrderRead(OrderCreate):
 
 class RefundCreate(BaseModel):
     reason: str = Field(min_length=3, max_length=2_000)
+
+    model_config = ConfigDict(extra="forbid")
 
 
 class RefundRead(RefundCreate):
