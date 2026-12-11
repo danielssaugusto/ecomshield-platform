@@ -13,7 +13,7 @@ Flags úteis para demonstrar a persistência:
 
 ## Ferramentas `@function_tool` e modelos Pydantic
 
-Todas as ferramentas utilizam modelos Pydantic tipados e chamam a API FastAPI local (`src/ecomshield/main.py`) via `requests` com autenticação Bearer JWT:
+As ferramentas utilizam modelos Pydantic tipados e chamam a API FastAPI local via `requests` com autenticação Bearer JWT. Pedidos e FAQ abaixo usam a API `ecomshield.main`; classificação e reembolsos estão disponíveis na API principal `src.main`:
 
 | Ferramenta (`@function_tool`) | Modelo Pydantic de entrada | Endpoint FastAPI chamado | Função |
 | --- | --- | --- | --- |
@@ -21,6 +21,7 @@ Todas as ferramentas utilizam modelos Pydantic tipados e chamam a API FastAPI lo
 | `lookup_order_status` | `OrderLookupInput(order_reference)` | `GET /orders/{order_reference}` | Consulta um pedido específico do cliente autenticado (com validação `^[A-Za-z0-9_-]+$`) |
 | `list_customer_orders` | `OrderHistoryInput(limit)` | `GET /orders` | Lista o histórico recente de pedidos do cliente autenticado |
 | `lookup_faq_by_category` | `FaqLookupInput(category)` | `GET /faq?category=...` | Recupera respostas oficiais de FAQ (`entrega`, `reembolso`, `pagamento`, `pedido`, `conta`) |
+| `lookup_refund_status` | `RefundLookupInput(refund_id)` | `GET /refunds/{refund_id}` | Consulta reembolso na API principal, usando o JWT do usuário |
 
 ## Controle de comportamento (`tool_use_behavior` e `tool_choice`)
 
@@ -34,6 +35,13 @@ O agente disponibiliza seis modos (`--mode`) para demonstrar cada configuração
 | `force-classify` *(item b)* | `"run_llm_again"` | `"classify_customer_intent"` | **Sem** `stop_on_first_tool` e **com** `tool_choice`: obriga a execução de `classify_customer_intent` na 1ª rodada (mesmo em mensagens curtas); como `reset_tool_choice=True` é o padrão do SDK, o modelo recebe o JSON e gera uma resposta natural em português na 2ª rodada. |
 | `force-order-lookup` *(item b)* | `"run_llm_again"` | `"lookup_order_status"` | **Sem** `stop_on_first_tool` e **com** `tool_choice`: obriga a consulta do pedido por referência via `GET /orders/{reference}` e, em seguida, o modelo redige a resposta em português com os dados retornados. |
 | `force-faq` *(item b)* | `"run_llm_again"` | `"lookup_faq_by_category"` | **Sem** `stop_on_first_tool` e **com** `tool_choice`: obriga a consulta ao FAQ por categoria via `GET /faq` e, em seguida, o modelo sintetiza a resposta para o cliente. |
+| `force-refund-lookup` | `"stop_on_first_tool"` | `"lookup_refund_status"` | Força a consulta de reembolso da API principal e retorna a resposta da ferramenta. |
+
+Para usar o agente com a API principal, inicie `uvicorn src.main:app --reload`,
+configure o banco e JWT conforme o README, e forneça um token dessa mesma API.
+As rotas `/orders` e `/faq` da API acadêmica não existem na API principal;
+use `--mode force-refund-lookup 'Verifique o reembolso 1.'` para a ferramenta
+de reembolso. A API acadêmica pode continuar sendo usada conforme os passos abaixo.
 
 ### Diferença resumida (com vs. sem cada configuração)
 
@@ -128,3 +136,12 @@ Com a API local e uma conta de teste, cada comando iniciou um novo processo do a
 | `force-order-lookup` *(com `stop_on_first_tool` na versão anterior)* | Verifique o pedido PED-001. | `{"reference":"PED-001","description":"Pedido de demonstração","id":1,"status":"created"}` |
 
 A classificação de `pay` apresenta baixa confiança porque o modelo TF-IDF + Regressão Logística foi treinado no corpus Bitext em inglês.
+
+### Integração com a API principal em 10/12/2026
+
+A API `src.main` foi iniciada com SQLite temporário e carregou o modelo no
+startup. Com uma conta de demonstração, `POST /classify` retornou `track_order`
+para “Where is my order?” com probabilidade aproximada de 0,386. Uma solicitação
+de reembolso de demonstração foi criada e `force-refund-lookup` retornou seu
+status `pending`. Os dados eram fictícios; isso não demonstra desempenho em
+português nem qualidade para produção.
