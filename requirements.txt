@@ -21,6 +21,8 @@ pyarrow
 numpy
 matplotlib
 seaborn
+scikit-learn==1.7.2
+joblib
 
 # ── Notebooks ─────────────────────────────────────────────
 jupyter

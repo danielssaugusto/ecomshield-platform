@@ -5,26 +5,28 @@ O código do agente está em `agents/customer_service_agent.py`. Ele usa
 O histórico fica em `data/agent_memory.sqlite3`; reutilizar o mesmo
 `--conversation-id` mantém a conversa depois de fechar o processo.
 
-As ferramentas têm entradas Pydantic tipadas. `classify_customer_intent` recebe
-`IntentClassificationInput` e chama `POST /classify`; `lookup_order_status`
-recebe `OrderLookupInput` e chama `GET /orders/{reference}` via `requests`.
-Essa rota restringe a consulta ao proprietário autenticado pelo JWT.
+As ferramentas da API principal têm entradas Pydantic tipadas.
+`classify_customer_intent` recebe `IntentClassificationInput` e chama
+`POST /classify`; `lookup_refund_status` recebe `RefundLookupInput` e chama
+`GET /refunds/{refund_id}` via `requests`. A API verifica se a solicitação
+pertence ao usuário autenticado ou se ele é administrador.
 
 ## Como executar
 
 Em um terminal, inicie a API:
 
 ```bash
-PYTHONPATH=src uvicorn ecomshield.main:app --reload
+uvicorn src.main:app --reload
 ```
 
+Configure primeiro o PostgreSQL e a `SECRET_KEY` conforme o README principal.
 Registre uma conta de teste, obtenha um token em `/auth/token` e exporte:
 
 ```bash
 export OPENAI_API_KEY='...'
 export ECOMSHIELD_API_TOKEN='token-jwt-de-teste'
 python agents/customer_service_agent.py --conversation-id tp5-demo \
-  'Meu pedido PED-001 ainda não chegou.'
+  'Meu pedido ainda não chegou.'
 ```
 
 Execute novamente o mesmo comando e ID para demonstrar a persistência entre
@@ -40,13 +42,17 @@ sqlite3 data/agent_memory.sqlite3 '.tables'
 - `--mode classify-once`: `tool_choice="classify_customer_intent"` força a
   classificação e `tool_use_behavior="stop_on_first_tool"` encerra após o
   resultado da ferramenta, sem uma rodada adicional do modelo.
-- `--mode force-order-lookup`: `tool_choice="lookup_order_status"` força a
-  consulta de pedido. Use somente quando a mensagem fornecer uma referência:
+- `--mode force-refund-lookup`: `tool_choice="lookup_refund_status"` força a
+  consulta de reembolso. Use somente quando a mensagem fornecer o ID numérico:
 
 ```bash
-python agents/customer_service_agent.py --mode force-order-lookup \
-  --conversation-id tp5-order 'Verifique o pedido PED-001.'
+python agents/customer_service_agent.py --mode force-refund-lookup \
+  --conversation-id tp5-refund 'Verifique o reembolso 1.'
 ```
+
+O modo `force-order-lookup` permanece disponível para a API acadêmica anterior
+`ecomshield.main`, que possui `/orders/{reference}`; ele não deve ser usado com
+`src.main`, que expõe reembolsos em vez de pedidos.
 
 ## Conversa sugerida para a demonstração
 
@@ -71,9 +77,18 @@ responderam como esperado; a segunda conta recebeu 404 ao consultar o pedido,
 e campos extras `status` e `user_id` não alteraram o pedido criado. A chamada
 sem JWT ao classificador recebeu 401.
 
+## Integração com a API principal em 10/12/2026
+
+A API `src.main` foi iniciada com SQLite temporário e carregou o modelo no
+startup. Com uma conta de demonstração, `POST /classify` retornou `track_order`
+para “Where is my order?” com probabilidade aproximada de 0,386. Uma solicitação
+de reembolso de demonstração foi criada e o modo `force-refund-lookup` retornou
+seu status `pending` pela API principal. O exemplo usa dados fictícios e não
+constitui avaliação de desempenho ou demonstração de qualidade em português.
+
 ## Demonstração real em 04/12/2026
 
-Com a API local e uma conta de teste, cada comando iniciou um novo processo do
+Com a API acadêmica anterior `ecomshield.main` e uma conta de teste, cada comando iniciou um novo processo do
 agente, usando um banco SQLite local. Saídas observadas:
 
 | Modo e conversa | Entrada | Saída observada |

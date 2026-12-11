@@ -214,6 +214,7 @@ data/processed/b2w_reviews_intents_report.json
 data/processed/b2w_manual_review_sample.csv
 reports/b2w_intents/
 ecomshield.db
+data/agent_memory.sqlite3*
 data/raw/bitext-retail-ecommerce/
 data/processed/bitext_retail_intents.parquet
 data/processed/bitext_retail_intents_report.json

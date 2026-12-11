@@ -2,7 +2,7 @@
 name = "ecomshield"
 version = "0.1.0"
 description = "Secure e-commerce refund and risk management platform"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 
 dependencies = [
     "fastapi",
@@ -17,6 +17,7 @@ dependencies = [
     "sqlalchemy",
     "sqlmodel",
     "psycopg2-binary",
+    "psycopg[binary]",
     "pandas",
     "certifi",
     "pyarrow",
@@ -24,7 +25,7 @@ dependencies = [
     "matplotlib",
     "seaborn",
     "jupyter",
-    "scikit-learn",
+    "scikit-learn==1.7.2",
     "joblib",
     "openai-agents>=0.19.4,<0.20",
     "requests",
