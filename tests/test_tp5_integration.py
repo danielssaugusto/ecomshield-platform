@@ -52,9 +52,10 @@ def test_refund_tool_calls_main_api_with_typed_identifier():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     response = type("Response", (), {"ok": True, "text": '{"id":7,"status":"pending"}'})()
-    with patch.object(module, "API_TOKEN", "test-token"), patch.object(module.requests, "get", return_value=response) as get:
+    with patch.object(module, "API_TOKEN", "test-token"), patch.object(module.requests, "request", return_value=response) as request:
         args = json.dumps({"payload": {"refund_id": 7}})
         context = ToolContext(context=None, tool_name="lookup_refund_status", tool_call_id="test", tool_arguments=args)
         result = asyncio.run(module.lookup_refund_status.on_invoke_tool(context, args))
     assert json.loads(result)["id"] == 7
-    assert get.call_args.args[0].endswith("/refunds/7")
+    assert request.call_args.kwargs["method"] == "GET"
+    assert request.call_args.kwargs["url"].endswith("/refunds/7")

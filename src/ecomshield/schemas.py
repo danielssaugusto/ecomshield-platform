@@ -49,3 +49,14 @@ class RefundRead(RefundCreate):
     status: str
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class FaqItem(BaseModel):
+    category: str
+    question: str
+    answer: str
+
+
+class FaqResponse(BaseModel):
+    category: str
+    items: list[FaqItem]

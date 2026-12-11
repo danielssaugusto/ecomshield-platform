@@ -25,6 +25,20 @@ def create_order(
     return order
 
 
+@router.get("", response_model=list[OrderRead])
+def list_orders(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> list[Order]:
+    """Return all orders owned by the authenticated caller."""
+    return (
+        db.query(Order)
+        .filter(Order.user_id == current_user.id)
+        .order_by(Order.id.desc())
+        .all()
+    )
+
+
 @router.get("/{reference}", response_model=OrderRead)
 def get_order(
     reference: str,

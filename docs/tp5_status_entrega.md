@@ -36,9 +36,12 @@ adaptar a exigência de resposta ao relatório ausente.
 
 ## Entrega
 
-- O PR #19 foi incorporado à `main`, mas os ajustes de integração posteriores
-  ainda precisam ser enviados ao repositório.
+- Os PRs #19 e #20 foram incorporados à `main`; a integração da API principal
+  está sendo proposta separadamente.
 - O ZIP anterior está desatualizado e contém dados brutos. Preparar e verificar
   um novo pacote somente após consolidar os relatórios e resultados pendentes;
   não incluir `.env`, memória SQLite ou outros segredos.
+- Um arquivo de memória SQLite já consta na `main`. A regra `.gitignore` evita
+  novos arquivos locais, mas não remove arquivos já versionados; é necessária
+  uma revisão separada do conteúdo e da retenção desse arquivo.
 - Confirmar acesso do professor ao repositório e postar o ZIP na plataforma.
