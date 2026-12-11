@@ -17,8 +17,6 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
-import fsspec
-
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_URL = "https://zenodo.org/api/records/18022568/files/ConsumerBR.zip/content"
 SOURCE_DOI = "10.5281/zenodo.18022568"
@@ -55,6 +53,8 @@ def sampling_key(source_id: str) -> str:
 
 
 def read_candidates(scan_rows: int) -> tuple[list[dict], dict]:
+    import fsspec
+
     counts: Counter[str] = Counter()
     seen: set[str] = set()
     candidates: list[dict] = []

@@ -8,7 +8,6 @@ from types import SimpleNamespace
 
 import pytest
 import requests
-from agents import ModelResponse
 from agents.models.interface import Model
 from agents.tool_context import ToolContext
 from agents.usage import Usage
@@ -23,7 +22,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from agents import Runner, SQLiteSession, set_tracing_disabled
+from agents import ModelResponse, Runner, SQLiteSession, set_tracing_disabled
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = REPO_ROOT / "src"

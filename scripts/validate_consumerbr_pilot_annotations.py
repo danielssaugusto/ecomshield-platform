@@ -8,8 +8,6 @@ import hashlib
 import json
 from pathlib import Path
 
-from openpyxl import load_workbook
-
 ROOT = Path(__file__).resolve().parents[1]
 PRIVATE = ROOT / "outputs/tp3-consumerbr"
 SOURCE = PRIVATE / "pilot_development.csv"
@@ -63,6 +61,8 @@ def validate_record(record: dict, labels: set[str], *, require_complete: bool) -
 
 
 def read_workbook(path: Path, source_text: dict[str, str], labels: set[str], *, require_complete: bool) -> list[dict]:
+    from openpyxl import load_workbook
+
     workbook = load_workbook(path, read_only=True, data_only=False)
     if "Anotação" not in workbook.sheetnames:
         raise ValueError(f"{path.name}: aba Anotação ausente.")

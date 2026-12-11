@@ -6,6 +6,9 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     APP_NAME: str = "EcomShield API"
+    ENVIRONMENT: str = "development"
+    RENDER: bool = False
+    EXPOSE_DOCS: bool | None = None
 
     # Database
     DATABASE_URL: str = "postgresql://ecomshield:ecomshield_dev@localhost:5432/ecomshield"
@@ -25,6 +28,12 @@ class Settings(BaseSettings):
     ]
 
     model_config = {"env_file": ".env", "extra": "ignore"}
+
+    @property
+    def docs_enabled(self) -> bool:
+        if self.EXPOSE_DOCS is not None:
+            return self.EXPOSE_DOCS
+        return not (self.RENDER or self.ENVIRONMENT.strip().lower() == "production")
 
 
 settings = Settings()
