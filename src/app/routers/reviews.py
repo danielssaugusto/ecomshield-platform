@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlmodel import Session, select
 
 from src.app.auth import get_current_user
@@ -28,8 +28,8 @@ def create_review(
 
 @router.get("/", response_model=list[ReviewRead])
 def list_reviews(
-    skip: int = 0,
-    limit: int = 20,
+    skip: int = Query(default=0, ge=0),
+    limit: int = Query(default=20, ge=1, le=100),
     session: Session = Depends(get_session),
     current_user: User = Depends(get_current_user),
 ):

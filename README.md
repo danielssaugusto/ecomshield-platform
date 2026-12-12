@@ -6,7 +6,7 @@ Projeto acadêmico de análise de feedback e intenções em e-commerce, com API 
 
 **API em produção:** <https://ecomshield-platform.onrender.com>
 
-> O projeto separa a análise de dados da aplicação. O B2W-Reviews01 contém avaliações reais em português, mas não traz intenção de atendimento anotada. O Bitext traz rótulos de intenção publicados pela fonte, porém é um corpus em inglês e híbrido/sintético. A API ainda **não** usa o classificador: `/predictions/predict` grava uma resposta *placeholder*.
+> O projeto separa a análise de dados da aplicação. O B2W-Reviews01 contém avaliações reais em português, mas não traz intenção de atendimento anotada. O Bitext traz rótulos de intenção publicados pela fonte, porém é um corpus em inglês e híbrido/sintético. A API principal expõe o classificador autenticado em `/classify`; `/predictions/predict` continua sendo um fluxo separado com resposta *placeholder*.
 
 ## Índice
 
@@ -159,11 +159,26 @@ Com o servidor rodando localmente, acesse o frontend em <http://127.0.0.1:8000/>
 | `GET /users/`, `GET /users/{id}` | Visão limitada ao próprio usuário; administrador pode consultar outros |
 | `POST /reviews/`, `GET /reviews/`, `GET /reviews/{id}` | Avaliações vinculadas ao usuário; leitura filtrada por dono ou administrador |
 | `POST /predictions/predict`, `GET /predictions/`, `GET /predictions/{id}` | Registra e consulta predições por usuário; o resultado de `predict` ainda é *placeholder* |
+| `POST /classify` | Classifica texto com o modelo Bitext carregado na inicialização; exige JWT |
 | `POST /refunds/`, `GET /refunds/`, `GET /refunds/{id}` | Solicitações de reembolso vinculadas ao usuário |
 | `PATCH /refunds/{id}` | Atualização restrita ao administrador |
 | `GET /health` | Estado básico da API, sem autenticação |
 
 Os schemas de entrada usam Pydantic com `extra="forbid"`, recusando campos não previstos. As consultas usam SQLModel/SQLAlchemy. Recursos por ID e listagens são verificados por usuário para mitigar BOLA/IDOR. Isso **não** substitui uma tabela real de pedidos: `order_id` em reembolsos é um identificador informado na solicitação, sem validação contra um catálogo de pedidos nesta versão.
+
+As listagens da API principal limitam a página a 100 registros e exigem `skip`
+não negativo. Textos de avaliações e reembolsos têm limites de tamanho; valores
+de reembolso devem ser finitos e não negativos. A atualização de reembolso usa
+uma condição sobre a versão lida (`updated_at`) e retorna `409` quando outra
+operação já a alterou. O cliente deve atualizar os dados e decidir se repete a
+operação. Isso protege contra sobrescritas simultâneas nessa rota, mas não é
+garantia de integridade de pagamentos ou de idempotência de criação.
+
+Na superfície revisada não há API GraphQL, processamento XML ou recurso para
+buscar URLs fornecidas pelo cliente. Se forem adicionados, eles precisarão de
+controles próprios. O frontend já escapa valores ao gerar HTML; esse cuidado
+deve ser mantido para cada novo contexto de exibição. Esses controles e os
+testes locais não substituem uma avaliação de segurança completa nem um WAF.
 
 A autenticação usa senha com hash e JWT. Usuários desativados não conseguem fazer login nem reutilizar token. Com `ADMIN_BOOTSTRAP_PASSWORD` configurada, a inicialização cria o usuário `admin` apenas se ele ainda não existir; não existe senha padrão de administrador nem rotação automática de uma conta antiga. O middleware envia HSTS, `X-Frame-Options`, `X-Content-Type-Options` e CSP, além de CORS com allowlist. HSTS protege conexões HTTPS, não transforma HTTP local em TLS.
 
@@ -217,6 +232,12 @@ A sequência é `03_b2w_feedback_eda.ipynb`, `04_bitext_intent_eda.ipynb`, `05_b
 - **EDA de intenções:** o [relatório TP2](reports/tp2_data_eda/relatorio.md) traz heatmap de Spearman, dois scatter plots e interpretação. Comprimento da solicitação e da resposta têm correlação aproximada de **0,05** neste corpus.
 - **Hipótese formal:** no B2W, avaliações com notas 1–2 tendem a ter textos mais longos que as de notas 4–5. O teste Mann–Whitney unilateral encontrou `p < 10^-300`, medianas de **154 vs. 102 caracteres** e probabilidade de superioridade de **0,6771**. É uma análise exploratória e observacional, não causal.
 - **Baseline de intenção:** TF-IDF + regressão logística obteve **Macro F1 de 0,9887** no teste interno isolado do Bitext. O número **não** é desempenho em português e o modelo **não** está ligado a `/predictions/predict`. Consulte o [relatório](reports/bitext_intent_model/relatorio.md) e os [erros](reports/bitext_intent_model/erros.md).
+
+O agente com memória persistente integra `POST /classify` e a consulta de
+reembolsos da API principal; veja [a demonstração e instruções](docs/agent_demo.md).
+O artefato do classificador requer `scikit-learn==1.7.2`. O modelo em inglês
+é experimental e sua confiança não deve ser interpretada como garantia de
+qualidade em português.
 - **Revisão humana:** 500 rótulos finais, sendo 375 por concordância dupla e 125 por adjudicação; 78 casos marcados incertos ficam fora da avaliação principal, restando 422 elegíveis. Concordância simples de 75,00% e kappa de Cohen de 0,5504. As 500 anotações contêm 20 das 46 intenções, mas as 422 elegíveis contêm apenas 14; 292 delas são `submit_product_feedback`. Há 84 decisões adjudicadas sem justificativa textual recuperável. Veja [protocolo](docs/ptbr_intent_validation_protocol.md), [metodologia](reports/data_methodology/relatorio.md) e [relatório final](reports/ptbr_intent_validation/final_relatorio.md).
 
 ## TP3 — parte de dados
