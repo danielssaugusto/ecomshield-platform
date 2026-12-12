@@ -63,6 +63,9 @@ resultados, não entrega os arquivos de evidência que cita.
 
 ## Entrega
 
+O [mapa das rubricas](tp5_mapa_rubricas.md) reúne os caminhos das evidências,
+os limites e os itens que ainda dependem da equipe e do professor.
+
 **Atualização do PDF de 15 páginas:** o novo relatório descreve SQLmap,
 Arjun, teste NoSQL, XSS com Burp Intruder, XXE bloqueado e concorrência; a
 análise e as limitações estão na seção de atualização em
