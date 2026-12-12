@@ -1,0 +1,77 @@
+{
+  "descricao": "Demonstração real com dados fictícios e processos separados",
+  "cenarios": [
+    {
+      "modo": "default",
+      "mensagem": "Meu nome é Lúcia. Meu pedido ainda não chegou. Lembre meu nome para a próxima mensagem.",
+      "ferramentas": [
+        "classify_customer_intent"
+      ],
+      "rodadas_runner": 2,
+      "saidas_ferramentas": [
+        "{\"intent\": \"track_order\", \"method\": \"openai_multilingual\", \"local_reference\": {\"intent\": \"pay\", \"probability\": 0.045101069989442376}}"
+      ],
+      "resposta": "Lúcia, posso ajudar com isso.\n\nPara verificar o pedido, preciso da referência do pedido (por exemplo: PED-001)."
+    },
+    {
+      "modo": "force-classify",
+      "mensagem": "Qual é meu nome? Meu pedido ainda não chegou.",
+      "ferramentas": [
+        "classify_customer_intent"
+      ],
+      "rodadas_runner": 2,
+      "saidas_ferramentas": [
+        "{\"intent\": \"track_order\", \"method\": \"openai_multilingual\", \"local_reference\": {\"intent\": \"pay\", \"probability\": 0.045101069989442376}}"
+      ],
+      "resposta": "Seu nome é Lúcia.\n\nPara verificar seu pedido, preciso da referência do pedido (por exemplo: PED-001)."
+    },
+    {
+      "modo": "default",
+      "mensagem": "Olá!",
+      "ferramentas": [
+        "classify_customer_intent"
+      ],
+      "rodadas_runner": 2,
+      "saidas_ferramentas": [
+        "{\"intent\": \"customer_service\", \"method\": \"openai_multilingual\", \"local_reference\": {\"intent\": \"pay\", \"probability\": 0.045101069989442376}}"
+      ],
+      "resposta": "Olá! Como posso ajudar você hoje?"
+    },
+    {
+      "modo": "stop-first",
+      "mensagem": "Olá!",
+      "ferramentas": [
+        "classify_customer_intent"
+      ],
+      "rodadas_runner": 1,
+      "saidas_ferramentas": [
+        "{\"intent\": \"customer_service\", \"method\": \"openai_multilingual\", \"local_reference\": {\"intent\": \"pay\", \"probability\": 0.045101069989442376}}"
+      ],
+      "resposta": "{\"intent\": \"customer_service\", \"method\": \"openai_multilingual\", \"local_reference\": {\"intent\": \"pay\", \"probability\": 0.045101069989442376}}"
+    },
+    {
+      "modo": "classify-once",
+      "mensagem": "Quero solicitar reembolso da compra.",
+      "ferramentas": [
+        "classify_customer_intent"
+      ],
+      "rodadas_runner": 1,
+      "saidas_ferramentas": [
+        "{\"intent\": \"request_refund\", \"method\": \"openai_multilingual\", \"local_reference\": {\"intent\": \"pay\", \"probability\": 0.045101069989442376}}"
+      ],
+      "resposta": "{\"intent\": \"request_refund\", \"method\": \"openai_multilingual\", \"local_reference\": {\"intent\": \"pay\", \"probability\": 0.045101069989442376}}"
+    },
+    {
+      "modo": "force-classify",
+      "mensagem": "Quero solicitar reembolso da compra.",
+      "ferramentas": [
+        "classify_customer_intent"
+      ],
+      "rodadas_runner": 2,
+      "saidas_ferramentas": [
+        "{\"intent\": \"request_refund\", \"method\": \"openai_multilingual\", \"local_reference\": {\"intent\": \"pay\", \"probability\": 0.045101069989442376}}"
+      ],
+      "resposta": "Posso te ajudar com isso.\n\nPara solicitar o reembolso, me envie por favor:\n- o número do pedido, se tiver\n- o motivo da solicitação\n- se o produto já foi entregue ou devolvido\n\nSe preferir, também posso te orientar sobre as condições de reembolso."
+    }
+  ]
+}

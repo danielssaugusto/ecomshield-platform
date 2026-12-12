@@ -39,7 +39,7 @@ O agente disponibiliza seis modos (`--mode`) para demonstrar cada configuração
 
 | Modo (`--mode`) | `tool_use_behavior` | `model_settings.tool_choice` | Comportamento observado |
 | --- | --- | --- | --- |
-| `default` | `"run_llm_again"` (padrão) | `None` (`auto`) | **Sem** `stop_on_first_tool` e **sem** `tool_choice`: o modelo decide se precisa de ferramenta; se chamar alguma, recebe o retorno e faz uma nova rodada para responder em português. Em saudações simples (ex.: `"Olá!"`), responde sem chamar ferramentas. |
+| `default` | `"run_llm_again"` (padrão) | `None` (`auto`) | **Sem** `stop_on_first_tool` e **sem** `tool_choice`: o modelo decide se precisa de ferramenta; se chamar alguma, recebe o retorno e faz uma nova rodada para responder em português. Em um reteste real, até a saudação `"Olá!"` acionou classificação; a escolha pode variar. |
 | `stop-first` | `"stop_on_first_tool"` | `None` (`auto`) | **Com** `stop_on_first_tool` e **sem** `tool_choice`: o modelo continua livre para escolher se chama ferramenta; caso chame, o ciclo encerra imediatamente devolvendo o retorno bruto da ferramenta. Caso não chame (saudação), responde em texto. |
 | `classify-once` *(item a)* | `"stop_on_first_tool"` | `"classify_customer_intent"` | Força a ferramenta e encerra o ciclo do agente após seu retorno. A ferramenta faz uma chamada própria ao modelo multilíngue, além da chamada inicial do agente. |
 | `force-classify` *(item b)* | `"run_llm_again"` | `"classify_customer_intent"` | **Sem** `stop_on_first_tool` e **com** `tool_choice`: obriga a execução de `classify_customer_intent` na 1ª rodada (mesmo em mensagens curtas); como `reset_tool_choice=True` é o padrão do SDK, o modelo recebe o JSON e gera uma resposta natural em português na 2ª rodada. |
@@ -340,6 +340,28 @@ retornou `refund_status` para uma pergunta sobre andamento de reembolso e
 respondeu pedindo o número do reembolso. O resultado anterior do modelo local
 constou apenas em `local_reference`. São exemplos de funcionamento, não uma
 validação independente. A suíte selecionada passou: 39 testes.
+
+### Demonstração integrada em processos separados
+
+Em 11/12/2026, com API local, SQLite temporário, chave válida e dados fictícios,
+seis cenários foram executados com o modelo real. A evidência redigida está em
+`output/tp5_atualizado/demonstracao_integrada_agente.json` e pode ser reproduzida
+com `scripts/demonstrate_integrated_flow.py` em uma API local descartável.
+
+No primeiro processo, a cliente fictícia Lúcia informou que seu pedido não
+chegou: o modo padrão chamou `classify_customer_intent`, retornou `track_order`
+e pediu a referência do pedido. Em um segundo processo, com o mesmo ID SQLite,
+o modo `force-classify` classificou novamente e respondeu “Seu nome é Lúcia”,
+mostrando memória, classificação e resposta na mesma conversa.
+
+Com a mensagem de reembolso, `classify-once` chamou a ferramenta e devolveu
+`request_refund` como JSON após uma rodada do `Runner`; `force-classify` chamou
+a mesma ferramenta e devolveu uma resposta natural após duas rodadas do `Runner`.
+Para “Olá!”, o modo padrão fez duas rodadas e respondeu naturalmente; o modo
+`stop-first` fez uma rodada e retornou a saída da ferramenta. Nesta execução,
+ambos chamaram classificação mesmo para a saudação, embora a escolha em modo
+automático possa variar. As contagens são do `Runner` externo: a ferramenta de
+classificação faz uma chamada adicional ao modelo multilíngue.
 
 ### Teste integrado com 100 mensagens fictícias
 
