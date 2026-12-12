@@ -79,10 +79,11 @@ usou `curl`/`xargs`, não Burp Intruder. O resultado não comprova sua causa rai
 que relata quatro tentativas XXE bloqueadas e nenhuma interação no interactsh.
 Os logs e a captura do painel não foram fornecidos separadamente; a aceitação
 do interactsh como substituto do Burp Collaborator depende do professor.
-Os relatórios da `main` atribuem CVSS a três observações; a consolidação desta
-branch registra os limites dessas atribuições e mantém links para as versões
-do colega. SQLmap com `--dbs` e teste manual de mass assignment permanecem
-assinalados como pendentes no relatório da equipe.
+O relatório integrado da equipe atribui CVSS a três observações; essas
+atribuições requerem revisão: erros `500` não demonstram sozinhos a causa, e a
+aceitação de texto com marcação não demonstra execução de XSS. SQLmap com
+`--dbs` e teste manual de mass assignment permanecem assinalados como pendentes
+no relatório da equipe; os testes automatizados locais não comprovam o deploy.
 
 Para localizar rapidamente as evidências do avaliador: memória, ferramentas e
 comparação de modos estão em `docs/agent_demo.md`; operadores NoSQL e suas
