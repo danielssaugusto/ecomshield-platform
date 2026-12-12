@@ -1,0 +1,225 @@
+{
+  "descricao": "Teste exploratório com 20 frases fictícias",
+  "resultados": [
+    {
+      "mensagem": "Pode localizar a compra que fiz ontem?",
+      "esperado": "track_order",
+      "obtido": "track_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Onde encontro meu pedido recém-feito?",
+      "esperado": "track_order",
+      "obtido": "track_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Quero saber onde está a compra que fiz hoje.",
+      "esperado": "track_order",
+      "obtido": "track_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Consulte o andamento do meu pedido atual.",
+      "esperado": "track_order",
+      "obtido": "track_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.11770994634309934
+      }
+    },
+    {
+      "mensagem": "Mostre a lista de compras que fiz nos últimos meses.",
+      "esperado": "order_history",
+      "obtido": "order_history",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Quero revisar todos os pedidos antigos da minha conta.",
+      "esperado": "order_history",
+      "obtido": "order_history",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Onde vejo meu histórico de pedidos?",
+      "esperado": "order_history",
+      "obtido": "order_history",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Preciso encontrar uma compra antiga na lista de pedidos.",
+      "esperado": "order_history",
+      "obtido": "order_history",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.0428157722078818
+      }
+    },
+    {
+      "mensagem": "Preciso interromper um pedido recém-feito.",
+      "esperado": "cancel_order",
+      "obtido": "cancel_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Não vou mais querer o pedido de hoje.",
+      "esperado": "cancel_order",
+      "obtido": "cancel_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Quero cancelar a compra que acabei de fazer.",
+      "esperado": "cancel_order",
+      "obtido": "cancel_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Gostaria de desistir da encomenda antes do envio.",
+      "esperado": "cancel_order",
+      "obtido": "cancel_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.11770994634309934
+      }
+    },
+    {
+      "mensagem": "Quero alterar o endereço de entrega do pedido, sem cancelar.",
+      "esperado": "change_order",
+      "obtido": "change_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.11770994634309934
+      }
+    },
+    {
+      "mensagem": "Preciso mudar a quantidade no meu pedido existente.",
+      "esperado": "change_order",
+      "obtido": "change_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "request_invoice",
+        "probability": 0.17232564541450932
+      }
+    },
+    {
+      "mensagem": "Troquem a cor do produto no pedido que fiz.",
+      "esperado": "change_order",
+      "obtido": "change_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "request_invoice",
+        "probability": 0.14377684608274394
+      }
+    },
+    {
+      "mensagem": "Como edito os detalhes da minha compra sem desistir dela?",
+      "esperado": "change_order",
+      "obtido": "change_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Quando está prevista a chegada da encomenda?",
+      "esperado": "delivery_time",
+      "obtido": "delivery_time",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Quanto tempo deve demorar para meu produto chegar?",
+      "esperado": "delivery_time",
+      "obtido": "delivery_time",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Qual é o prazo de entrega para a minha compra?",
+      "esperado": "delivery_time",
+      "obtido": "delivery_time",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Em que data vocês estimam entregar meu pedido?",
+      "esperado": "delivery_time",
+      "obtido": "delivery_time",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "request_right_to_rectification",
+        "probability": 0.6679060820145027
+      }
+    }
+  ]
+}

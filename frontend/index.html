@@ -75,6 +75,14 @@ const TABS={
  refunds:{t:'Reembolsos',d:'Solicitações de reembolso e o andamento de cada uma.',list:'/refunds/',create:{p:'/refunds/',t:'Solicitar reembolso',btn:'Solicitar reembolso'},edit:'/refunds/{refund_id}'},
  users:{t:'Usuários',d:'Contas cadastradas. Disponível para administradores.',list:'/users/',admin:true}
 };
+// Contratos usados pelo frontend quando o esquema público está desativado.
+// A API continua sendo responsável por validar todos os dados recebidos.
+const FALLBACK_OPS={
+ '/reviews/':{post:{requestBody:{content:{'application/json':{schema:{required:['product_name','review_text','overall_rating'],properties:{product_name:{title:'Produto',type:'string',minLength:1,maxLength:255},review_title:{title:'Título',type:'string',maxLength:255},review_text:{title:'Avaliação',type:'string',minLength:1,maxLength:10000},overall_rating:{title:'Nota',type:'integer',minimum:1,maximum:5},intent:{title:'Intenção',type:'string',maxLength:100},sentiment:{title:'Sentimento',type:'string',maxLength:50}}}}}}}},
+ '/refunds/':{post:{requestBody:{content:{'application/json':{schema:{required:['order_id','reason','amount'],properties:{order_id:{title:'Pedido',type:'string',minLength:1,maxLength:100},reason:{title:'Motivo',type:'string',minLength:1,maxLength:2000},amount:{title:'Valor',type:'number',minimum:0}}}}}}}},
+ '/refunds/{refund_id}':{patch:{requestBody:{content:{'application/json':{schema:{properties:{status:{title:'Status',type:'string',enum:['pending','approved','denied']},reason:{title:'Motivo',type:'string',minLength:1,maxLength:2000}}}}}}}},
+ '/predictions/predict':{post:{}}
+};
 
 async function api(path,{method='GET',json,form}={}){
  const h={};if(S.token)h.Authorization='Bearer '+S.token;
@@ -87,7 +95,7 @@ async function api(path,{method='GET',json,form}={}){
  return d}
 
 const deref=s=>{if(!s)return{};if(s.$ref)return deref(S.spec.components.schemas[s.$ref.split('/').pop()]);const a=s.anyOf||s.oneOf;if(a)return deref(a.find(x=>x.type!=='null')||a[0]);return s};
-const pathOp=(p,m)=>S.spec&&S.spec.paths&&S.spec.paths[p]&&S.spec.paths[p][m]||null;
+const pathOp=(p,m)=>S.spec&&S.spec.paths&&S.spec.paths[p]&&S.spec.paths[p][m]||!S.spec&&FALLBACK_OPS[p]&&FALLBACK_OPS[p][m]||null;
 const bodySchema=(p,m)=>{const op=pathOp(p,m),c=op&&op.requestBody;return c&&c.content&&c.content['application/json']?deref(c.content['application/json'].schema):null};
 
 function fields(sc){
@@ -123,7 +131,8 @@ function table(rows,t){
 function cfg(){return `<div class="cfg"><input id="base" value="${esc(S.base)}" aria-label="URL da API"><button class="btn ghost" id="apply" type="button">Aplicar</button></div>`}
 async function boot(){
  S.spec=null;
- try{S.spec=await api('/openapi.json');await api('/health');S.up=true}catch(e){S.spec=null;S.up=false}
+ try{await api('/health');S.up=true}catch(e){S.up=false}
+ if(S.up){try{S.spec=await api('/openapi.json')}catch(e){S.spec=null}}
  if(S.token){try{S.me=await api('/users/me')}catch(e){S.token='';sessionStorage.removeItem('ecs_t')}}
  render()}
 function bindCfg(){const a=$('#apply');if(a)a.onclick=()=>{S.base=$('#base').value.trim().replace(/\/$/,'');localStorage.setItem('ecs_base',S.base);boot()}}

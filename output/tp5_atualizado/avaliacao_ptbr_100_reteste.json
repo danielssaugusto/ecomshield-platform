@@ -1,0 +1,1105 @@
+{
+  "descricao": "Teste exploratório com 100 frases fictícias",
+  "resultados": [
+    {
+      "mensagem": "Onde está o meu pedido?",
+      "esperado": "track_order",
+      "obtido": "track_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Quero acompanhar meu pedido número 45.",
+      "esperado": "track_order",
+      "obtido": "track_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Como verifico o andamento da minha compra?",
+      "esperado": "track_order",
+      "obtido": "track_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Em que etapa está meu pedido?",
+      "esperado": "track_order",
+      "obtido": "track_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "request_refund",
+        "probability": 0.047717594934042276
+      }
+    },
+    {
+      "mensagem": "Pode localizar a compra que fiz ontem?",
+      "esperado": "track_order",
+      "obtido": "track_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Qual a previsão de entrega da minha compra?",
+      "esperado": "delivery_time",
+      "obtido": "delivery_time",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Em quantos dias o pacote deve chegar?",
+      "esperado": "delivery_time",
+      "obtido": "delivery_time",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "request_refund",
+        "probability": 0.047717594934042276
+      }
+    },
+    {
+      "mensagem": "Gostaria de saber a data prevista para receber meu pedido.",
+      "esperado": "delivery_time",
+      "obtido": "delivery_time",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "request_right_to_rectification",
+        "probability": 0.9728710469276716
+      }
+    },
+    {
+      "mensagem": "Quanto tempo leva para receber a encomenda?",
+      "esperado": "delivery_time",
+      "obtido": "delivery_time",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Existe uma estimativa de quando chega meu produto?",
+      "esperado": "delivery_time",
+      "obtido": "delivery_time",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Qual é o preço do frete?",
+      "esperado": "shipping_costs",
+      "obtido": "shipping_costs",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.11770994634309934
+      }
+    },
+    {
+      "mensagem": "Quanto pago pela entrega no meu CEP?",
+      "esperado": "shipping_costs",
+      "obtido": "shipping_costs",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "request_invoice",
+        "probability": 0.17232564541450932
+      }
+    },
+    {
+      "mensagem": "O envio tem alguma taxa?",
+      "esperado": "shipping_costs",
+      "obtido": "shipping_costs",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.044906846739791215
+      }
+    },
+    {
+      "mensagem": "Como calculo o custo de transporte?",
+      "esperado": "shipping_costs",
+      "obtido": "shipping_costs",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Preciso saber o valor do envio antes de comprar.",
+      "esperado": "shipping_costs",
+      "obtido": "shipping_costs",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.11770994634309934
+      }
+    },
+    {
+      "mensagem": "Quero meu dinheiro de volta.",
+      "esperado": "request_refund",
+      "obtido": "request_refund",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Como solicito reembolso da compra?",
+      "esperado": "request_refund",
+      "obtido": "request_refund",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Preciso pedir a devolução do valor pago.",
+      "esperado": "request_refund",
+      "obtido": "request_refund",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.11770994634309934
+      }
+    },
+    {
+      "mensagem": "Gostaria de abrir um pedido de reembolso.",
+      "esperado": "request_refund",
+      "obtido": "request_refund",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Podem estornar o valor que paguei?",
+      "esperado": "request_refund",
+      "obtido": "request_refund",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Meu reembolso já foi processado?",
+      "esperado": "refund_status",
+      "obtido": "refund_status",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Qual o andamento do estorno solicitado?",
+      "esperado": "refund_status",
+      "obtido": "refund_status",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.11770994634309934
+      }
+    },
+    {
+      "mensagem": "Em que etapa está meu pedido de reembolso?",
+      "esperado": "refund_status",
+      "obtido": "refund_status",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "request_refund",
+        "probability": 0.047717594934042276
+      }
+    },
+    {
+      "mensagem": "Ainda estou aguardando o estorno, qual o status?",
+      "esperado": "refund_status",
+      "obtido": "refund_status",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "refund_status",
+        "probability": 0.49042845560448406
+      }
+    },
+    {
+      "mensagem": "Quero consultar a situação da devolução do dinheiro.",
+      "esperado": "refund_status",
+      "obtido": "refund_status",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.11770994634309934
+      }
+    },
+    {
+      "mensagem": "Qual é a política de reembolso da loja?",
+      "esperado": "refund_policy",
+      "obtido": "refund_policy",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Quais regras vocês adotam para devolver o dinheiro?",
+      "esperado": "refund_policy",
+      "obtido": "refund_policy",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Em quais condições posso receber reembolso?",
+      "esperado": "refund_policy",
+      "obtido": "refund_policy",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "request_refund",
+        "probability": 0.047717594934042276
+      }
+    },
+    {
+      "mensagem": "Existe prazo para pedir estorno?",
+      "esperado": "refund_policy",
+      "obtido": "refund_policy",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Quero conhecer as condições de reembolso.",
+      "esperado": "refund_policy",
+      "obtido": "refund_policy",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "product_issue",
+        "probability": 0.07867938602256544
+      }
+    },
+    {
+      "mensagem": "Quero cancelar o pedido que fiz.",
+      "esperado": "cancel_order",
+      "obtido": "cancel_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Como faço para desistir da compra antes do envio?",
+      "esperado": "cancel_order",
+      "obtido": "cancel_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.11770994634309934
+      }
+    },
+    {
+      "mensagem": "Cancelem minha encomenda, por favor.",
+      "esperado": "cancel_order",
+      "obtido": "cancel_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Não quero mais a compra, posso cancelar?",
+      "esperado": "cancel_order",
+      "obtido": "cancel_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Preciso interromper um pedido recém-feito.",
+      "esperado": "cancel_order",
+      "obtido": "cancel_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Posso alterar meu pedido já realizado?",
+      "esperado": "change_order",
+      "obtido": "change_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Quero mudar os itens da compra que fiz.",
+      "esperado": "change_order",
+      "obtido": "change_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.04421427636067696
+      }
+    },
+    {
+      "mensagem": "Preciso modificar a encomenda antes do envio.",
+      "esperado": "change_order",
+      "obtido": "change_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.11770994634309934
+      }
+    },
+    {
+      "mensagem": "Como faço para editar meu pedido?",
+      "esperado": "change_order",
+      "obtido": "change_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Gostaria de mudar minha compra existente.",
+      "esperado": "change_order",
+      "obtido": "change_order",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Quero devolver o produto recebido.",
+      "esperado": "return_product",
+      "obtido": "return_product",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Como envio o item de volta para vocês?",
+      "esperado": "return_product",
+      "obtido": "return_product",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "availability",
+        "probability": 0.9859533923108051
+      }
+    },
+    {
+      "mensagem": "Preciso iniciar uma devolução de mercadoria.",
+      "esperado": "return_product",
+      "obtido": "return_product",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Gostaria de retornar o produto que comprei.",
+      "esperado": "return_product",
+      "obtido": "return_product",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Posso devolver esta compra?",
+      "esperado": "return_product",
+      "obtido": "return_product",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Quero trocar o produto por outro.",
+      "esperado": "exchange_product",
+      "obtido": "exchange_product",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Como posso solicitar a troca de uma mercadoria?",
+      "esperado": "exchange_product",
+      "obtido": "exchange_product",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Preciso substituir o item comprado por outro modelo.",
+      "esperado": "exchange_product",
+      "obtido": "exchange_product",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "availability",
+        "probability": 0.9859533923108051
+      }
+    },
+    {
+      "mensagem": "Posso fazer uma troca do artigo recebido?",
+      "esperado": "exchange_product",
+      "obtido": "exchange_product",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.11770994634309934
+      }
+    },
+    {
+      "mensagem": "Gostaria de trocar esta peça por um tamanho maior.",
+      "esperado": "exchange_product",
+      "obtido": "exchange_product",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Recebi um produto que não foi o que pedi.",
+      "esperado": "wrong_item",
+      "obtido": "wrong_item",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Veio uma caneca em vez da camiseta comprada.",
+      "esperado": "wrong_item",
+      "obtido": "wrong_item",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "request_refund",
+        "probability": 0.047717594934042276
+      }
+    },
+    {
+      "mensagem": "Mandaram o tamanho errado do meu pedido.",
+      "esperado": "wrong_item",
+      "obtido": "wrong_item",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.11770994634309934
+      }
+    },
+    {
+      "mensagem": "O item entregue é diferente do que escolhi.",
+      "esperado": "wrong_item",
+      "obtido": "wrong_item",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "availability",
+        "probability": 0.9349925584623286
+      }
+    },
+    {
+      "mensagem": "A loja enviou uma cor diferente da comprada.",
+      "esperado": "wrong_item",
+      "obtido": "wrong_item",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "O produto chegou quebrado na entrega.",
+      "esperado": "damaged_delivery",
+      "obtido": "damaged_delivery",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.0428157722078818
+      }
+    },
+    {
+      "mensagem": "Minha encomenda veio danificada na caixa.",
+      "esperado": "damaged_delivery",
+      "obtido": "damaged_delivery",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.0428157722078818
+      }
+    },
+    {
+      "mensagem": "Recebi o aparelho com a tela rachada.",
+      "esperado": "damaged_delivery",
+      "obtido": "damaged_delivery",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "O item chegou partido pelo transporte.",
+      "esperado": "damaged_delivery",
+      "obtido": "damaged_delivery",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "availability",
+        "probability": 0.9859533923108051
+      }
+    },
+    {
+      "mensagem": "A mercadoria foi entregue avariada.",
+      "esperado": "damaged_delivery",
+      "obtido": "damaged_delivery",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Faltou um produto dentro da encomenda.",
+      "esperado": "missing_item",
+      "obtido": "missing_item",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Recebi só um dos dois itens comprados.",
+      "esperado": "missing_item",
+      "obtido": "missing_item",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.04454516775251766
+      }
+    },
+    {
+      "mensagem": "Uma peça do meu pedido não veio na caixa.",
+      "esperado": "missing_item",
+      "obtido": "missing_item",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.056729548451511666
+      }
+    },
+    {
+      "mensagem": "Meu pacote chegou incompleto, está faltando um item.",
+      "esperado": "missing_item",
+      "obtido": "missing_item",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "availability",
+        "probability": 0.9859533923108051
+      }
+    },
+    {
+      "mensagem": "O acessório comprado não veio junto com o pedido.",
+      "esperado": "missing_item",
+      "obtido": "missing_item",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Meu cartão foi recusado no pagamento.",
+      "esperado": "payment_issue",
+      "obtido": "payment_issue",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "request_invoice",
+        "probability": 0.17232564541450932
+      }
+    },
+    {
+      "mensagem": "Não consigo concluir o pagamento da compra.",
+      "esperado": "payment_issue",
+      "obtido": "payment_issue",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "A cobrança falhou ao tentar pagar.",
+      "esperado": "payment_issue",
+      "obtido": "payment_issue",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "O sistema apresenta erro quando tento pagar.",
+      "esperado": "payment_issue",
+      "obtido": "payment_issue",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.04503504972825984
+      }
+    },
+    {
+      "mensagem": "Meu pagamento não está sendo aprovado.",
+      "esperado": "payment_issue",
+      "obtido": "payment_issue",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Quais formas de pagamento vocês aceitam?",
+      "esperado": "payment_methods",
+      "obtido": "payment_methods",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Posso pagar usando cartão de crédito?",
+      "esperado": "payment_methods",
+      "obtido": "payment_methods",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Quais meios posso usar para pagar?",
+      "esperado": "payment_methods",
+      "obtido": "payment_methods",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "A loja aceita pagamento por boleto?",
+      "esperado": "payment_methods",
+      "obtido": "payment_methods",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Quero saber as opções disponíveis para pagamento.",
+      "esperado": "payment_methods",
+      "obtido": "payment_methods",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "product_issue",
+        "probability": 0.07867938602256544
+      }
+    },
+    {
+      "mensagem": "Esqueci minha senha, como recupero?",
+      "esperado": "recover_password",
+      "obtido": "recover_password",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Preciso redefinir a senha da minha conta.",
+      "esperado": "recover_password",
+      "obtido": "recover_password",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Como faço para recuperar o acesso alterando minha senha?",
+      "esperado": "recover_password",
+      "obtido": "recover_password",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Não lembro minha senha para entrar.",
+      "esperado": "recover_password",
+      "obtido": "recover_password",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Onde solicito uma nova senha de acesso?",
+      "esperado": "recover_password",
+      "obtido": "recover_password",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Como excluo minha conta?",
+      "esperado": "close_account",
+      "obtido": "close_account",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Quero encerrar meu cadastro na loja.",
+      "esperado": "close_account",
+      "obtido": "close_account",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.0428157722078818
+      }
+    },
+    {
+      "mensagem": "Desejo apagar minha conta permanentemente.",
+      "esperado": "close_account",
+      "obtido": "close_account",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Podem fechar minha conta de usuário?",
+      "esperado": "close_account",
+      "obtido": "close_account",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Não quero mais a conta, como removê-la?",
+      "esperado": "close_account",
+      "obtido": "close_account",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Mostre a lista das minhas compras anteriores.",
+      "esperado": "order_history",
+      "obtido": "order_history",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Como consulto o histórico de pedidos?",
+      "esperado": "order_history",
+      "obtido": "order_history",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Onde vejo os pedidos que fiz no passado?",
+      "esperado": "order_history",
+      "obtido": "order_history",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "request_invoice",
+        "probability": 0.17232564541450932
+      }
+    },
+    {
+      "mensagem": "Quero consultar todas as minhas compras antigas.",
+      "esperado": "order_history",
+      "obtido": "order_history",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "product_issue",
+        "probability": 0.07867938602256544
+      }
+    },
+    {
+      "mensagem": "Preciso verificar meu histórico de compras.",
+      "esperado": "order_history",
+      "obtido": "order_history",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Quero falar com um atendente humano.",
+      "esperado": "human_agent",
+      "obtido": "human_agent",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Pode me transferir para uma pessoa do suporte?",
+      "esperado": "human_agent",
+      "obtido": "human_agent",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.11673241634805173
+      }
+    },
+    {
+      "mensagem": "Preciso conversar com alguém da equipe.",
+      "esperado": "human_agent",
+      "obtido": "human_agent",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Como entro em contato com um atendente?",
+      "esperado": "human_agent",
+      "obtido": "human_agent",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "request_refund",
+        "probability": 0.047717594934042276
+      }
+    },
+    {
+      "mensagem": "Prefiro que uma pessoa me ajude.",
+      "esperado": "human_agent",
+      "obtido": "human_agent",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "store_location",
+        "probability": 0.18176480556700858
+      }
+    },
+    {
+      "mensagem": "Preciso da nota fiscal da minha compra.",
+      "esperado": "request_invoice",
+      "obtido": "request_invoice",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Como consigo uma segunda via da nota fiscal?",
+      "esperado": "request_invoice",
+      "obtido": "request_invoice",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Podem enviar a fatura do pedido?",
+      "esperado": "request_invoice",
+      "obtido": "request_invoice",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.11770994634309934
+      }
+    },
+    {
+      "mensagem": "Quero solicitar o documento fiscal da compra.",
+      "esperado": "request_invoice",
+      "obtido": "request_invoice",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    },
+    {
+      "mensagem": "Onde obtenho minha nota fiscal?",
+      "esperado": "request_invoice",
+      "obtido": "request_invoice",
+      "metodo": "openai_multilingual",
+      "erro": null,
+      "local_reference": {
+        "intent": "pay",
+        "probability": 0.045101069989442376
+      }
+    }
+  ]
+}

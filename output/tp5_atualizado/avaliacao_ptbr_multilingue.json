@@ -1,0 +1,313 @@
+{
+  "modelo": "gpt-4.1-mini",
+  "resultados": [
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Qual é o valor do envio para o meu endereço?",
+      "esperado": "shipping_costs",
+      "anterior": "shipping_costs",
+      "multilingue": "shipping_costs"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "A taxa de entrega é cobrada à parte?",
+      "esperado": "shipping_costs",
+      "anterior": "shipping_costs",
+      "multilingue": "shipping_costs"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Em quantos dias vocês entregam?",
+      "esperado": "delivery_time",
+      "anterior": "use_app",
+      "multilingue": "delivery_time"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Qual a previsão para a chegada da encomenda?",
+      "esperado": "delivery_time",
+      "anterior": "delivery_time",
+      "multilingue": "delivery_time"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Como está a devolução do valor que paguei?",
+      "esperado": "refund_status",
+      "anterior": "refund_status",
+      "multilingue": "refund_status"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Quero saber se meu estorno já foi processado.",
+      "esperado": "refund_status",
+      "anterior": "refund_status",
+      "multilingue": "refund_status"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Mandaram um tamanho diferente daquele que pedi.",
+      "esperado": "wrong_item",
+      "anterior": "product_issue",
+      "multilingue": "wrong_item"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Minha caixa veio com outro produto dentro.",
+      "esperado": "wrong_item",
+      "anterior": "product_issue",
+      "multilingue": "wrong_item"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Onde encontro a lista dos pedidos que já comprei?",
+      "esperado": "order_history",
+      "anterior": "exchange_product",
+      "multilingue": "order_history"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Gostaria de consultar minhas compras anteriores.",
+      "esperado": "order_history",
+      "anterior": "order_history",
+      "multilingue": "order_history"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Como faço para acompanhar o trajeto da encomenda?",
+      "esperado": "track_delivery",
+      "anterior": "track_delivery",
+      "multilingue": "track_delivery"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Preciso rastrear a entrega usando meu código.",
+      "esperado": "track_delivery",
+      "anterior": "track_delivery",
+      "multilingue": "track_delivery"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "A tentativa de pagamento falhou no meu cartão.",
+      "esperado": "payment_issue",
+      "anterior": "payment_issue",
+      "multilingue": "payment_issue"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Não consigo pagar, meu cartão está sendo rejeitado.",
+      "esperado": "payment_issue",
+      "anterior": "payment_issue",
+      "multilingue": "payment_issue"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Desejo encerrar meu cadastro definitivamente.",
+      "esperado": "close_account",
+      "anterior": "close_account",
+      "multilingue": "close_account"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Como removo minha conta da plataforma?",
+      "esperado": "close_account",
+      "anterior": "close_account",
+      "multilingue": "close_account"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Esse artigo está disponível no site para compra?",
+      "esperado": "availability_online",
+      "anterior": "availability",
+      "multilingue": "availability_online"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Vocês têm esse produto em estoque na loja online?",
+      "esperado": "availability_online",
+      "anterior": "availability",
+      "multilingue": "availability_online"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Gostaria de cancelar a compra que acabei de fazer.",
+      "esperado": "cancel_order",
+      "anterior": "cancel_order",
+      "multilingue": "cancel_order"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Não quero mais o pedido; como faço o cancelamento?",
+      "esperado": "cancel_order",
+      "anterior": "cancel_order",
+      "multilingue": "cancel_order"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Preciso pedir meu dinheiro de volta pela compra.",
+      "esperado": "request_refund",
+      "anterior": "request_refund",
+      "multilingue": "request_refund"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Como solicito o reembolso do valor pago?",
+      "esperado": "request_refund",
+      "anterior": "request_refund",
+      "multilingue": "request_refund"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "Meu pacote chegou com o aparelho danificado.",
+      "esperado": "damaged_delivery",
+      "anterior": "damaged_delivery",
+      "multilingue": "damaged_delivery"
+    },
+    {
+      "amostra": "avaliacao_ptbr_exploratoria.json",
+      "mensagem": "O item chegou partido dentro da embalagem.",
+      "esperado": "damaged_delivery",
+      "anterior": "damaged_delivery",
+      "multilingue": "damaged_delivery"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "Meu pacote tinha uma camiseta azul mas eu pedi vermelha.",
+      "esperado": "wrong_item",
+      "anterior": "track_delivery",
+      "multilingue": "wrong_item"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "A encomenda trouxe um objeto que não era o comprado.",
+      "esperado": "wrong_item",
+      "anterior": "damaged_delivery",
+      "multilingue": "wrong_item"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "O modelo que recebi não corresponde ao meu pedido.",
+      "esperado": "wrong_item",
+      "anterior": "product_issue",
+      "multilingue": "wrong_item"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "Existe estoque desse produto no site?",
+      "esperado": "availability_online",
+      "anterior": "availability",
+      "multilingue": "availability_online"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "Posso comprar este item pela loja virtual agora?",
+      "esperado": "availability_online",
+      "anterior": "remove_product",
+      "multilingue": "availability_online"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "Esse produto está à venda pela internet?",
+      "esperado": "availability_online",
+      "anterior": "availability",
+      "multilingue": "availability_online"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "Quantos dias levará até meu pacote chegar?",
+      "esperado": "delivery_time",
+      "anterior": "track_delivery",
+      "multilingue": "delivery_time"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "Qual é a data estimada da minha entrega?",
+      "esperado": "delivery_time",
+      "anterior": "delivery_time",
+      "multilingue": "delivery_time"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "Quando devo receber a mercadoria comprada?",
+      "esperado": "delivery_time",
+      "anterior": "delivery_time",
+      "multilingue": "delivery_time"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "Quero rever uma lista de todas as compras feitas na conta.",
+      "esperado": "order_history",
+      "anterior": "submit_product_feedback",
+      "multilingue": "order_history"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "Como consulto o histórico de pedidos anteriores?",
+      "esperado": "order_history",
+      "anterior": "order_history",
+      "multilingue": "order_history"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "Onde estão registradas minhas compras passadas?",
+      "esperado": "order_history",
+      "anterior": "track_delivery",
+      "multilingue": "order_history"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "Como faço para acompanhar a localização da minha entrega?",
+      "esperado": "track_delivery",
+      "anterior": "track_delivery",
+      "multilingue": "track_delivery"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "Em que etapa está o dinheiro que pedi de volta?",
+      "esperado": "refund_status",
+      "anterior": "return_product",
+      "multilingue": "refund_status"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "Aceitam pagamento por cartão de crédito?",
+      "esperado": "payment_methods",
+      "anterior": "payment_methods",
+      "multilingue": "payment_methods"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "O pedido não será mais necessário, quero cancelá-lo.",
+      "esperado": "cancel_order",
+      "anterior": "cancel_order",
+      "multilingue": "cancel_order"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "Preciso conversar com uma pessoa do suporte.",
+      "esperado": "human_agent",
+      "anterior": "human_agent",
+      "multilingue": "human_agent"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "Não consigo acessar minha conta porque esqueci a senha.",
+      "esperado": "recover_password",
+      "anterior": "recover_password",
+      "multilingue": "recover_password"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "A mercadoria chegou danificada na caixa.",
+      "esperado": "damaged_delivery",
+      "anterior": "damaged_delivery",
+      "multilingue": "damaged_delivery"
+    },
+    {
+      "amostra": "avaliacao_ptbr_v2.json",
+      "mensagem": "Pode informar o custo da entrega para o meu CEP?",
+      "esperado": "shipping_costs",
+      "anterior": "shipping_costs",
+      "multilingue": "shipping_costs"
+    }
+  ]
+}

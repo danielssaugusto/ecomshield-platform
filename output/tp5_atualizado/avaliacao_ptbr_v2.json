@@ -1,0 +1,242 @@
+[
+  {
+    "text": "Meu pacote tinha uma camiseta azul mas eu pedi vermelha.",
+    "expected": "wrong_item",
+    "baseline": {
+      "intent": "track_delivery",
+      "probability": 0.648173623063264
+    },
+    "ajustado": {
+      "intent": "track_delivery",
+      "probability": 0.49634090153820687
+    }
+  },
+  {
+    "text": "A encomenda trouxe um objeto que não era o comprado.",
+    "expected": "wrong_item",
+    "baseline": {
+      "intent": "damaged_delivery",
+      "probability": 0.18861798378658473
+    },
+    "ajustado": {
+      "intent": "damaged_delivery",
+      "probability": 0.18861798378658473
+    }
+  },
+  {
+    "text": "O modelo que recebi não corresponde ao meu pedido.",
+    "expected": "wrong_item",
+    "baseline": {
+      "intent": "product_issue",
+      "probability": 0.1891542987045219
+    },
+    "ajustado": {
+      "intent": "product_issue",
+      "probability": 0.1891542987045219
+    }
+  },
+  {
+    "text": "Existe estoque desse produto no site?",
+    "expected": "availability_online",
+    "baseline": {
+      "intent": "availability",
+      "probability": 0.7107888022865735
+    },
+    "ajustado": {
+      "intent": "availability",
+      "probability": 0.6524008524158869
+    }
+  },
+  {
+    "text": "Posso comprar este item pela loja virtual agora?",
+    "expected": "availability_online",
+    "baseline": {
+      "intent": "remove_product",
+      "probability": 0.3317787032409977
+    },
+    "ajustado": {
+      "intent": "remove_product",
+      "probability": 0.2962951689545153
+    }
+  },
+  {
+    "text": "Esse produto está à venda pela internet?",
+    "expected": "availability_online",
+    "baseline": {
+      "intent": "availability",
+      "probability": 0.5410377878663335
+    },
+    "ajustado": {
+      "intent": "availability",
+      "probability": 0.6524008524158869
+    }
+  },
+  {
+    "text": "Quantos dias levará até meu pacote chegar?",
+    "expected": "delivery_time",
+    "baseline": {
+      "intent": "track_delivery",
+      "probability": 0.27563864924276044
+    },
+    "ajustado": {
+      "intent": "track_delivery",
+      "probability": 0.27563864924276044
+    }
+  },
+  {
+    "text": "Qual é a data estimada da minha entrega?",
+    "expected": "delivery_time",
+    "baseline": {
+      "intent": "delivery_time",
+      "probability": 0.8306769036431371
+    },
+    "ajustado": {
+      "intent": "delivery_time",
+      "probability": 0.8306769036431371
+    }
+  },
+  {
+    "text": "Quando devo receber a mercadoria comprada?",
+    "expected": "delivery_time",
+    "baseline": {
+      "intent": "delivery_time",
+      "probability": 0.6929282407372611
+    },
+    "ajustado": {
+      "intent": "exchange_product",
+      "probability": 0.12593353362713144
+    }
+  },
+  {
+    "text": "Quero rever uma lista de todas as compras feitas na conta.",
+    "expected": "order_history",
+    "baseline": {
+      "intent": "submit_product_feedback",
+      "probability": 0.16692585220816317
+    },
+    "ajustado": {
+      "intent": "submit_product_feedback",
+      "probability": 0.16692585220816317
+    }
+  },
+  {
+    "text": "Como consulto o histórico de pedidos anteriores?",
+    "expected": "order_history",
+    "baseline": {
+      "intent": "order_history",
+      "probability": 0.9848511529813357
+    },
+    "ajustado": {
+      "intent": "order_history",
+      "probability": 0.9866771583474645
+    }
+  },
+  {
+    "text": "Onde estão registradas minhas compras passadas?",
+    "expected": "order_history",
+    "baseline": {
+      "intent": "track_delivery",
+      "probability": 0.21818445614161794
+    },
+    "ajustado": {
+      "intent": "order_history",
+      "probability": 0.8292557306945507
+    }
+  },
+  {
+    "text": "Como faço para acompanhar a localização da minha entrega?",
+    "expected": "track_delivery",
+    "baseline": {
+      "intent": "track_delivery",
+      "probability": 0.5252887837111677
+    },
+    "ajustado": {
+      "intent": "track_delivery",
+      "probability": 0.5252887837111677
+    }
+  },
+  {
+    "text": "Em que etapa está o dinheiro que pedi de volta?",
+    "expected": "refund_status",
+    "baseline": {
+      "intent": "return_product",
+      "probability": 0.38928019482328186
+    },
+    "ajustado": {
+      "intent": "track_delivery",
+      "probability": 0.08293051083003007
+    }
+  },
+  {
+    "text": "Aceitam pagamento por cartão de crédito?",
+    "expected": "payment_methods",
+    "baseline": {
+      "intent": "payment_methods",
+      "probability": 0.9209867386263053
+    },
+    "ajustado": {
+      "intent": "payment_methods",
+      "probability": 0.9209867386263053
+    }
+  },
+  {
+    "text": "O pedido não será mais necessário, quero cancelá-lo.",
+    "expected": "cancel_order",
+    "baseline": {
+      "intent": "cancel_order",
+      "probability": 0.9451758397564749
+    },
+    "ajustado": {
+      "intent": "cancel_order",
+      "probability": 0.9451758397564749
+    }
+  },
+  {
+    "text": "Preciso conversar com uma pessoa do suporte.",
+    "expected": "human_agent",
+    "baseline": {
+      "intent": "human_agent",
+      "probability": 0.991964646797156
+    },
+    "ajustado": {
+      "intent": "human_agent",
+      "probability": 0.991964646797156
+    }
+  },
+  {
+    "text": "Não consigo acessar minha conta porque esqueci a senha.",
+    "expected": "recover_password",
+    "baseline": {
+      "intent": "recover_password",
+      "probability": 0.9009400754427191
+    },
+    "ajustado": {
+      "intent": "recover_password",
+      "probability": 0.9177779543593051
+    }
+  },
+  {
+    "text": "A mercadoria chegou danificada na caixa.",
+    "expected": "damaged_delivery",
+    "baseline": {
+      "intent": "damaged_delivery",
+      "probability": 0.7468088177628656
+    },
+    "ajustado": {
+      "intent": "damaged_delivery",
+      "probability": 0.7468088177628656
+    }
+  },
+  {
+    "text": "Pode informar o custo da entrega para o meu CEP?",
+    "expected": "shipping_costs",
+    "baseline": {
+      "intent": "shipping_costs",
+      "probability": 0.9145726476148078
+    },
+    "ajustado": {
+      "intent": "shipping_costs",
+      "probability": 0.805909494829199
+    }
+  }
+]

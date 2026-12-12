@@ -167,6 +167,37 @@ def test_registration_cannot_assign_admin_role(client: TestClient, session: Sess
     assert session.exec(select(User).where(User.username == "attacker")).first() is None
 
 
+def test_privileged_extra_fields_rejected_in_local_resource_bodies(client: TestClient, session: Session):
+    """Campos extras não criam recursos nem alteram o reembolso em banco local."""
+    user = create_test_user(session, "local_viewer", "local_viewer@example.com")
+    admin = create_test_user(session, "local_admin", "local_admin@example.com", UserRole.admin)
+    refund = RefundRequest(user_id=user.id, order_id="LOCAL-1", reason="Teste", amount=20)
+    session.add(refund)
+    session.commit()
+    session.refresh(refund)
+    viewer_headers = get_auth_header(user.username)
+
+    review = client.post("/reviews/", headers=viewer_headers, json={
+        "product_name": "Produto", "review_text": "Teste", "overall_rating": 5,
+        "user_id": admin.id,
+    })
+    create_refund = client.post("/refunds/", headers=viewer_headers, json={
+        "order_id": "LOCAL-2", "reason": "Teste", "amount": 10, "status": "approved",
+    })
+    update_refund = client.patch(f"/refunds/{refund.id}", headers=get_auth_header(admin.username), json={
+        "status": "approved", "amount": 999,
+    })
+    for response in (review, create_refund, update_refund):
+        assert response.status_code == 422
+        assert any(error["type"] == "extra_forbidden" for error in response.json()["detail"])
+    session.expire_all()
+    assert session.exec(select(Review)).all() == []
+    assert len(session.exec(select(RefundRequest)).all()) == 1
+    saved = session.get(RefundRequest, refund.id)
+    assert saved.status.value == "pending"
+    assert saved.amount == 20
+
+
 def test_disabled_user_cannot_login_or_reuse_token(client: TestClient, session: Session):
     user = create_test_user(session, "disabled", "disabled@example.com")
     token = get_auth_header(user.username)

@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 from types import SimpleNamespace
+from typing import get_args
 
 import pytest
 import requests
@@ -144,6 +145,9 @@ def wired_api_fixture(monkeypatch):
 
         monkeypatch.setattr(agent_mod.requests, "request", fake_requests_request)
         monkeypatch.setattr(agent_mod, "API_TOKEN", token)
+        async def fake_multilingual(text):
+            return "request_refund"
+        monkeypatch.setattr(agent_mod, "_classify_multilingual", fake_multilingual)
         yield client
     ecomshield_app.dependency_overrides.clear()
 
@@ -166,6 +170,16 @@ def test_pydantic_tool_input_validation():
         agent_mod.FaqLookupInput(category="desconhecida")
 
 
+def test_multilingual_taxonomy_matches_local_model():
+    import joblib
+
+    path = REPO_ROOT / "models" / "bitext_intent_tfidf_logreg.joblib"
+    if not path.exists():
+        pytest.skip("Artefato do classificador local não disponível")
+    model = joblib.load(path)
+    assert set(get_args(agent_mod.MultilingualClassification.model_fields["intent"].annotation)) == set(model.classes_)
+
+
 def test_function_tools_call_fastapi_via_requests(wired_api):
     async def run_tools():
         args_classify = json.dumps({"payload": {"text": "I want a refund"}})
@@ -177,7 +191,10 @@ def test_function_tools_call_fastapi_via_requests(wired_api):
             tool_arguments=args_classify,
         )
         out_classify = await agent_mod.classify_customer_intent.on_invoke_tool(ctx_classify, args_classify)
-        assert "intent" in json.loads(out_classify)
+        result = json.loads(out_classify)
+        assert result["intent"] == "request_refund"
+        assert result["method"] == "openai_multilingual"
+        assert "intent" in result["local_reference"]
 
         args_order = json.dumps({"payload": {"order_reference": "PED-001"}})
         ctx_order = ToolContext(
@@ -215,6 +232,19 @@ def test_function_tools_call_fastapi_via_requests(wired_api):
         assert faq["category"] == "reembolso" and len(faq["items"]) >= 1
 
     asyncio.run(run_tools())
+
+
+def test_multilingual_failure_does_not_silently_use_english_model(wired_api, monkeypatch):
+    async def unavailable(text):
+        raise RuntimeError("offline")
+
+    monkeypatch.setattr(agent_mod, "_classify_multilingual", unavailable)
+    args = json.dumps({"payload": {"text": "Quero reembolso"}})
+    context = ToolContext(context=None, usage=Usage(), tool_name="classify_customer_intent", tool_call_id="offline", tool_arguments=args)
+    response = json.loads(asyncio.run(agent_mod.classify_customer_intent.on_invoke_tool(context, args)))
+    assert response["error"] == "multilingual_classifier_unavailable"
+    assert "intent" not in response
+    assert "intent" in response["local_reference"]
 
 
 def test_tool_error_handling_without_token_or_network(monkeypatch):
