@@ -91,7 +91,7 @@ pentest acima aguardam as evidências do colega e não devem ser presumidas como
 concluídas.
 
 - Os PRs #19, #20 e #21 foram incorporados à `main`. A adaptação dos relatórios
-  foi publicada na branch `codex/tp5-protecoes-e-entrega`; revisões posteriores
+  foi publicada na branch `tp5-classificacao-entrega`; revisões posteriores
   precisam ser publicadas para aparecer no GitHub.
 - O ZIP preparado reúne a documentação e os resultados disponíveis nesta branch.
   Atualizações e evidências adicionais do colega devem ser incorporadas quando
