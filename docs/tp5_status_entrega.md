@@ -11,8 +11,9 @@ evidências originais nem afirma que as pendências foram concluídas.
 | Ferramenta adicional tipada | Implementada | `lookup_refund_status` usa modelo Pydantic e `requests` para consultar a API principal. |
 | Controle de ferramentas | Demonstrado | `stop_on_first_tool` e `tool_choice`; comparação registrada em `docs/agent_demo.md`. |
 | Classificador integrado | Implementado e testado localmente | `POST /classify` na API `src.main`, protegido por JWT e carregado no startup. |
-| Modelo em português | Limitação conhecida | O modelo foi treinado em inglês; uma mensagem em português gerou resultado de baixa confiança. Não usar como evidência de desempenho em produção. |
+| Modelo em português | Integração experimental | O agente usa `gpt-4.1-mini` e consulta a API local como referência. Em 100 frases fictícias, 98 coincidiram com os rótulos; após ajuste motivado pelos erros, as mesmas 100 coincidiram no reteste. Não houve anotação independente. A chamada adiciona custo e envia texto à OpenAI; o resultado não estabelece precisão em produção. O endpoint direto continua com o modelo em inglês. |
 | Docker | Não verificado | A imagem foi atualizada para incluir o modelo, mas sua construção ainda depende de um Docker em execução. |
+| Frontend sem documentação pública | Verificado localmente | Formulários de reserva e verificação independente de `/health`; teste em `tests/test_frontend_fallback.py`. Em 11/12/2026, no navegador e com SQLite temporário e `EXPOSE_DOCS=false`, cadastro e login retornaram `201`/`200`, criação de avaliação e reembolso retornou `201`, e ambos apareceram na listagem. O esquema retornou `404`. Não valida o deploy, o fluxo de administrador ou todos os formulários. |
 
 ## Segurança: Fintech Guard — histórico
 
@@ -36,10 +37,13 @@ fornecidos. Não foram executados novos testes para esta revisão.
 
 O relatório da outra equipe sobre a E-ComShield não foi recebido; a orientação
 informada pela aluna é adaptar a entrega ao relatório da própria dupla, sem
-atribuí-lo a terceiros. O PDF recebido inclui credenciais de teste, por isso não deve ser publicado
-sem ocultação dos segredos.
+atribuí-lo a terceiros. O PDF inclui credenciais de teste e já está na `main`;
+é necessário substituir as credenciais e revisar o acesso ao arquivo.
 
-### Conferência das rubricas de segurança
+### Conferência anterior das rubricas de segurança
+
+A tabela abaixo se refere ao PDF anterior e à avaliação histórica da Fintech
+Guard. Consulte a atualização do PDF de 15 páginas na seção Entrega.
 
 | Rubrica | Fintech Guard | E-ComShield no PDF recebido |
 | --- | --- | --- |
@@ -59,11 +63,40 @@ resultados, não entrega os arquivos de evidência que cita.
 
 ## Entrega
 
-- Os PRs #19, #20 e #21 foram incorporados à `main`. A presente adaptação dos
-  relatórios está local e precisa ser publicada.
-- O ZIP anterior está desatualizado e contém dados brutos. Preparar e verificar
-  um novo pacote somente após consolidar os relatórios e resultados pendentes;
-  não incluir `.env`, memória SQLite ou outros segredos.
+**Atualização do PDF de 15 páginas:** o novo relatório descreve SQLmap,
+Arjun, teste NoSQL, XSS com Burp Intruder, XXE bloqueado e concorrência; a
+análise e as limitações estão na seção de atualização em
+`pentest/relatorio-final.md`. Ainda faltam os arquivos de evidência individuais,
+os corpos HTTP do XSS, o log OOB quando aplicável, demonstração de mass
+assignment e três vulnerabilidades confirmadas com PoC e CVSS. Os comandos
+SQLmap apresentados não incluem `--dbs`. A execução de concorrência relatada
+usou `curl`/`xargs`, não Burp Intruder. O resultado não comprova sua causa raiz.
+
+**Atualização adicional:** a `main` do GitHub recebeu um PDF de 16 páginas
+que relata quatro tentativas XXE bloqueadas e nenhuma interação no interactsh.
+Os logs e a captura do painel não foram fornecidos separadamente; a aceitação
+do interactsh como substituto do Burp Collaborator depende do professor.
+Os relatórios da `main` atribuem CVSS a três observações; a consolidação desta
+branch registra os limites dessas atribuições e mantém links para as versões
+do colega. SQLmap com `--dbs` e teste manual de mass assignment permanecem
+assinalados como pendentes no relatório da equipe.
+
+Para localizar rapidamente as evidências do avaliador: memória, ferramentas e
+comparação de modos estão em `docs/agent_demo.md`; operadores NoSQL e suas
+respostas no histórico da Fintech Guard, lições aprendidas e uso de IA estão em
+`pentest/relatorio-final.md`; causas e propostas técnicas estão em
+`pentest/resposta-colega.md`. Os testes automatizados do agente e integração
+passaram em 11/12/2026, conforme registrado na demonstração. As pendências de
+pentest acima aguardam as evidências do colega e não devem ser presumidas como
+concluídas.
+
+- Os PRs #19, #20 e #21 foram incorporados à `main`. A adaptação dos relatórios
+  foi publicada na branch `codex/tp5-protecoes-e-entrega`; revisões posteriores
+  precisam ser publicadas para aparecer no GitHub.
+- O ZIP preparado reúne a documentação e os resultados disponíveis nesta branch.
+  Atualizações e evidências adicionais do colega devem ser incorporadas quando
+  recebidas. Não incluir `.env`, memória SQLite, PDF original com credenciais
+  ou outros segredos.
 - Um arquivo de memória SQLite já consta na `main`. A regra `.gitignore` evita
   novos arquivos locais, mas não remove arquivos já versionados; é necessária
   uma revisão separada do conteúdo e da retenção desse arquivo.

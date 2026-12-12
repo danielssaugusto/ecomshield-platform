@@ -28,6 +28,7 @@ dependencies = [
     "scikit-learn==1.7.2",
     "joblib",
     "openai-agents>=0.19.4,<0.20",
+    "openai>=2.45,<3",
     "requests",
     "python-dotenv",
 ]

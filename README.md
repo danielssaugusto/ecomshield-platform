@@ -235,9 +235,11 @@ A sequência é `03_b2w_feedback_eda.ipynb`, `04_bitext_intent_eda.ipynb`, `05_b
 
 O agente com memória persistente integra `POST /classify` e a consulta de
 reembolsos da API principal; veja [a demonstração e instruções](docs/agent_demo.md).
-O artefato do classificador requer `scikit-learn==1.7.2`. O modelo em inglês
-é experimental e sua confiança não deve ser interpretada como garantia de
-qualidade em português.
+O agente usa `gpt-4.1-mini` para a classificação multilíngue e consulta o
+modelo local em inglês como referência. Isso envia a mensagem à API OpenAI e
+adiciona custo; a amostra exploratória não comprova qualidade em produção. O
+endpoint `/classify` continua usando diretamente o modelo em inglês, cujo
+artefato requer `scikit-learn==1.7.2`.
 - **Revisão humana:** 500 rótulos finais, sendo 375 por concordância dupla e 125 por adjudicação; 78 casos marcados incertos ficam fora da avaliação principal, restando 422 elegíveis. Concordância simples de 75,00% e kappa de Cohen de 0,5504. As 500 anotações contêm 20 das 46 intenções, mas as 422 elegíveis contêm apenas 14; 292 delas são `submit_product_feedback`. Há 84 decisões adjudicadas sem justificativa textual recuperável. Veja [protocolo](docs/ptbr_intent_validation_protocol.md), [metodologia](reports/data_methodology/relatorio.md) e [relatório final](reports/ptbr_intent_validation/final_relatorio.md).
 
 ## TP3 — parte de dados

@@ -9,6 +9,7 @@ from typing import Literal
 
 import requests
 from dotenv import load_dotenv
+from openai import AsyncOpenAI
 from pydantic import BaseModel, Field
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -31,7 +32,22 @@ DEFAULT_DB = _resolve_db_path(os.getenv("ECOMSHIELD_AGENT_DB", "data/agent_memor
 class IntentClassificationInput(BaseModel):
     """Input accepted by the classifier tool."""
 
-    text: str = Field(min_length=1, max_length=2_000, description="Mensagem do cliente em português")
+    text: str = Field(min_length=1, max_length=2_000, description="Mensagem original do cliente, em português ou inglês")
+
+
+class MultilingualClassification(BaseModel):
+    intent: Literal[
+        "add_product", "availability", "availability_in_store", "availability_online",
+        "cancel_order", "change_account", "change_order", "close_account", "customer_service",
+        "damaged_delivery", "delivery_issue", "delivery_time", "exchange_product",
+        "exchange_product_in_store", "human_agent", "missing_item", "open_account", "order_history",
+        "pay", "payment_issue", "payment_methods", "product_information", "product_issue",
+        "recover_password", "refund_policy", "refund_status", "remove_product", "request_invoice",
+        "request_refund", "request_right_to_rectification", "return_policy", "return_product",
+        "return_product_in_store", "return_product_online", "sales_period", "shipping_costs",
+        "store_location", "store_opening_hours", "submit_feedback", "submit_product_feedback",
+        "submit_product_idea", "technical_issue", "track_delivery", "track_order", "use_app", "wrong_item",
+    ]
 
 
 class OrderLookupInput(BaseModel):
@@ -110,11 +126,45 @@ def _call_api(
         return False, json.dumps({"error": "api_unavailable", "detail": str(exc)}, ensure_ascii=False)
 
 
+async def _classify_multilingual(text: str) -> str:
+    result = await AsyncOpenAI(timeout=20.0, max_retries=1).responses.parse(
+        model="gpt-4.1-mini",
+        instructions=(
+            "Classifique a intenção principal da mensagem de atendimento de e-commerce em português. "
+            "Escolha exatamente um dos rótulos disponíveis no schema. "
+            "Use a intenção expressa, sem inventar fatos. "
+            "Distinga perguntas de prazo de rastreamento, status de reembolso de política, "
+            "histórico de pedidos de alterações e item errado de item danificado. "
+            "Para localizar ou acompanhar uma compra específica e recente, prefira track_order; "
+            "use order_history para consultar compras anteriores como lista ou histórico. "
+            "Se o cliente quiser interromper ou desistir de um pedido, prefira cancel_order; "
+            "use change_order quando quiser modificar detalhes sem cancelar. "
+            "Essas expressões podem ser ambíguas: não suponha que a ação foi autorizada ou concluída."
+        ),
+        input=text,
+        text_format=MultilingualClassification,
+    )
+    if result.output_parsed is None:
+        raise ValueError("Resposta estruturada indisponível")
+    return result.output_parsed.intent
+
+
 @function_tool
 async def classify_customer_intent(payload: IntentClassificationInput) -> str:
-    """Classify a support message through the authenticated local FastAPI API."""
-    _, body = _call_api("POST", "/classify", json_body=payload.model_dump())
-    return body
+    """Classify a support message using the local API and a multilingual model."""
+    ok, body = _call_api("POST", "/classify", json_body=payload.model_dump())
+    if not ok:
+        return body
+    try:
+        local_reference = json.loads(body)
+    except (TypeError, json.JSONDecodeError):
+        return json.dumps({"error": "invalid_classifier_response"})
+    try:
+        intent = await _classify_multilingual(payload.text)
+    except Exception:
+        # Never silently present the English-trained model's output as a PT-BR result.
+        return json.dumps({"error": "multilingual_classifier_unavailable", "local_reference": local_reference}, ensure_ascii=False)
+    return json.dumps({"intent": intent, "method": "openai_multilingual", "local_reference": local_reference}, ensure_ascii=False)
 
 
 @function_tool
@@ -162,7 +212,12 @@ ALL_TOOLS = [
 ]
 
 INSTRUCTIONS = """Você atende clientes de e-commerce em português. Seja conciso e educado.
-Use classify_customer_intent para classificar pedidos de suporte.
+Use classify_customer_intent para classificar pedidos de suporte. Envie o texto
+original do cliente, sem traduzi-lo ou alterar sua intenção. A ferramenta usa
+um classificador multilíngue e mostra a saída do modelo local apenas como
+referência. Não trate a classificação como certeza; se a ferramenta retornar
+erro ou houver dúvida, peça esclarecimentos ou ofereça atendimento humano.
+Continue respondendo ao cliente em português.
 Use lookup_order_status quando o cliente informar uma referência de pedido (ex.: PED-001).
 Use list_customer_orders quando o cliente pedir histórico ou lista dos próprios pedidos.
 Use lookup_faq_by_category para políticas e dúvidas frequentes (entrega, reembolso, pagamento, pedido, conta).

@@ -1,0 +1,290 @@
+[
+  {
+    "text": "Qual é o valor do envio para o meu endereço?",
+    "expected": "shipping_costs",
+    "baseline": {
+      "intent": "shipping_costs",
+      "probability": 0.7991055396049966
+    },
+    "ajustado": {
+      "intent": "shipping_costs",
+      "probability": 0.7991055396049966
+    }
+  },
+  {
+    "text": "A taxa de entrega é cobrada à parte?",
+    "expected": "shipping_costs",
+    "baseline": {
+      "intent": "delivery_time",
+      "probability": 0.37701102508638384
+    },
+    "ajustado": {
+      "intent": "shipping_costs",
+      "probability": 0.48547298392703436
+    }
+  },
+  {
+    "text": "Em quantos dias vocês entregam?",
+    "expected": "delivery_time",
+    "baseline": {
+      "intent": "use_app",
+      "probability": 0.0708501142921076
+    },
+    "ajustado": {
+      "intent": "use_app",
+      "probability": 0.0708501142921076
+    }
+  },
+  {
+    "text": "Qual a previsão para a chegada da encomenda?",
+    "expected": "delivery_time",
+    "baseline": {
+      "intent": "track_delivery",
+      "probability": 0.23361668698427224
+    },
+    "ajustado": {
+      "intent": "delivery_time",
+      "probability": 0.5524546297485964
+    }
+  },
+  {
+    "text": "Como está a devolução do valor que paguei?",
+    "expected": "refund_status",
+    "baseline": {
+      "intent": "request_refund",
+      "probability": 0.26631182775989753
+    },
+    "ajustado": {
+      "intent": "refund_status",
+      "probability": 0.3235331856005581
+    }
+  },
+  {
+    "text": "Quero saber se meu estorno já foi processado.",
+    "expected": "refund_status",
+    "baseline": {
+      "intent": "refund_status",
+      "probability": 0.36643257614699043
+    },
+    "ajustado": {
+      "intent": "refund_status",
+      "probability": 0.4176785016920061
+    }
+  },
+  {
+    "text": "Mandaram um tamanho diferente daquele que pedi.",
+    "expected": "wrong_item",
+    "baseline": {
+      "intent": "wrong_item",
+      "probability": 0.08948083315569018
+    },
+    "ajustado": {
+      "intent": "product_issue",
+      "probability": 0.08481305700142233
+    }
+  },
+  {
+    "text": "Minha caixa veio com outro produto dentro.",
+    "expected": "wrong_item",
+    "baseline": {
+      "intent": "track_delivery",
+      "probability": 0.6432704482911148
+    },
+    "ajustado": {
+      "intent": "product_issue",
+      "probability": 0.31300415424584277
+    }
+  },
+  {
+    "text": "Onde encontro a lista dos pedidos que já comprei?",
+    "expected": "order_history",
+    "baseline": {
+      "intent": "exchange_product",
+      "probability": 0.16678114750556905
+    },
+    "ajustado": {
+      "intent": "exchange_product",
+      "probability": 0.16678114750556905
+    }
+  },
+  {
+    "text": "Gostaria de consultar minhas compras anteriores.",
+    "expected": "order_history",
+    "baseline": {
+      "intent": "track_order",
+      "probability": 0.1166668194139967
+    },
+    "ajustado": {
+      "intent": "order_history",
+      "probability": 0.9964260085661336
+    }
+  },
+  {
+    "text": "Como faço para acompanhar o trajeto da encomenda?",
+    "expected": "track_delivery",
+    "baseline": {
+      "intent": "track_delivery",
+      "probability": 0.5126556087883485
+    },
+    "ajustado": {
+      "intent": "track_delivery",
+      "probability": 0.5637444944455959
+    }
+  },
+  {
+    "text": "Preciso rastrear a entrega usando meu código.",
+    "expected": "track_delivery",
+    "baseline": {
+      "intent": "track_delivery",
+      "probability": 0.6181567793073857
+    },
+    "ajustado": {
+      "intent": "track_delivery",
+      "probability": 0.6181567793073857
+    }
+  },
+  {
+    "text": "A tentativa de pagamento falhou no meu cartão.",
+    "expected": "payment_issue",
+    "baseline": {
+      "intent": "payment_issue",
+      "probability": 0.843852809425763
+    },
+    "ajustado": {
+      "intent": "payment_issue",
+      "probability": 0.843852809425763
+    }
+  },
+  {
+    "text": "Não consigo pagar, meu cartão está sendo rejeitado.",
+    "expected": "payment_issue",
+    "baseline": {
+      "intent": "payment_issue",
+      "probability": 0.3331572500008745
+    },
+    "ajustado": {
+      "intent": "payment_issue",
+      "probability": 0.3331572500008745
+    }
+  },
+  {
+    "text": "Desejo encerrar meu cadastro definitivamente.",
+    "expected": "close_account",
+    "baseline": {
+      "intent": "close_account",
+      "probability": 0.9877724902702476
+    },
+    "ajustado": {
+      "intent": "close_account",
+      "probability": 0.9877724902702476
+    }
+  },
+  {
+    "text": "Como removo minha conta da plataforma?",
+    "expected": "close_account",
+    "baseline": {
+      "intent": "remove_product",
+      "probability": 0.7557726717825626
+    },
+    "ajustado": {
+      "intent": "close_account",
+      "probability": 0.8552161074762477
+    }
+  },
+  {
+    "text": "Esse artigo está disponível no site para compra?",
+    "expected": "availability_online",
+    "baseline": {
+      "intent": "availability",
+      "probability": 0.778073492850607
+    },
+    "ajustado": {
+      "intent": "availability",
+      "probability": 0.778073492850607
+    }
+  },
+  {
+    "text": "Vocês têm esse produto em estoque na loja online?",
+    "expected": "availability_online",
+    "baseline": {
+      "intent": "availability",
+      "probability": 0.26136894001057925
+    },
+    "ajustado": {
+      "intent": "availability",
+      "probability": 0.26136894001057925
+    }
+  },
+  {
+    "text": "Gostaria de cancelar a compra que acabei de fazer.",
+    "expected": "cancel_order",
+    "baseline": {
+      "intent": "cancel_order",
+      "probability": 0.9118094392401961
+    },
+    "ajustado": {
+      "intent": "cancel_order",
+      "probability": 0.9118094392401961
+    }
+  },
+  {
+    "text": "Não quero mais o pedido; como faço o cancelamento?",
+    "expected": "cancel_order",
+    "baseline": {
+      "intent": "cancel_order",
+      "probability": 0.9110533130761845
+    },
+    "ajustado": {
+      "intent": "cancel_order",
+      "probability": 0.8343249148876687
+    }
+  },
+  {
+    "text": "Preciso pedir meu dinheiro de volta pela compra.",
+    "expected": "request_refund",
+    "baseline": {
+      "intent": "request_refund",
+      "probability": 0.22237873894618093
+    },
+    "ajustado": {
+      "intent": "request_refund",
+      "probability": 0.9512209558683548
+    }
+  },
+  {
+    "text": "Como solicito o reembolso do valor pago?",
+    "expected": "request_refund",
+    "baseline": {
+      "intent": "request_refund",
+      "probability": 0.8783228329333593
+    },
+    "ajustado": {
+      "intent": "request_refund",
+      "probability": 0.9066840301318947
+    }
+  },
+  {
+    "text": "Meu pacote chegou com o aparelho danificado.",
+    "expected": "damaged_delivery",
+    "baseline": {
+      "intent": "damaged_delivery",
+      "probability": 0.45728346770796285
+    },
+    "ajustado": {
+      "intent": "damaged_delivery",
+      "probability": 0.45728346770796285
+    }
+  },
+  {
+    "text": "O item chegou partido dentro da embalagem.",
+    "expected": "damaged_delivery",
+    "baseline": {
+      "intent": "damaged_delivery",
+      "probability": 0.7251146101444824
+    },
+    "ajustado": {
+      "intent": "damaged_delivery",
+      "probability": 0.7251146101444824
+    }
+  }
+]
