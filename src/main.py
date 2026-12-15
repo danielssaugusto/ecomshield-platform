@@ -16,7 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from src.app.config import settings
 from src.app.database import create_db_and_tables
 from src.app.intent_classifier import load_model, router as classify_router
-from src.app.routers import auth, predictions, refunds, reviews, users
+from src.app.routers import agent, auth, faq, orders, predictions, refunds, reviews, users
 from src.app.seed import seed_admin
 
 
@@ -136,6 +136,9 @@ app.include_router(reviews.router)
 app.include_router(predictions.router)
 app.include_router(refunds.router)
 app.include_router(classify_router)
+app.include_router(orders.router)
+app.include_router(faq.router)
+app.include_router(agent.router)
 
 
 # ── Health Check ──────────────────────────────────────────

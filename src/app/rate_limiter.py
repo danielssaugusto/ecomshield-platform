@@ -24,19 +24,26 @@ class InMemoryRateLimiter:
 
     def __call__(self, request: Request) -> None:
         client_ip = request.client.host if request.client else "unknown"
+        self.hit(
+            client_ip,
+            f"Limite de {self.max_requests} tentativas de autenticação por minuto excedido. Tente novamente em {self.window_seconds} segundos.",
+        )
+
+    def hit(self, key: str, detail: str) -> None:
+        """Registra um uso para a chave ou responde 429 se o limite foi atingido."""
         now = datetime.now(UTC)
         cutoff = now - timedelta(seconds=self.window_seconds)
         
         with self._lock:
             # Check and record atomically for concurrent threads in this worker.
-            self._history[client_ip] = [ts for ts in self._history[client_ip] if ts > cutoff]
-            if len(self._history[client_ip]) >= self.max_requests:
+            self._history[key] = [ts for ts in self._history[key] if ts > cutoff]
+            if len(self._history[key]) >= self.max_requests:
                 raise HTTPException(
                     status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-                    detail=f"Limite de {self.max_requests} tentativas de autenticação por minuto excedido. Tente novamente em {self.window_seconds} segundos.",
+                    detail=detail,
                     headers={"Retry-After": str(self.window_seconds)},
                 )
-            self._history[client_ip].append(now)
+            self._history[key].append(now)
 
 # Global instance for auth token endpoint (5 requests per 60s)
 auth_rate_limiter = InMemoryRateLimiter(max_requests=5, window_seconds=60)

@@ -128,6 +128,7 @@ Acesse **Dashboard → seu serviço → Environment → Add Environment Variable
 | `DATABASE_URL` | URL do PostgreSQL (ex.: instância Render Postgres) |
 | `SECRET_KEY` | Chave JWT persistente — gere com `python3 -c "import secrets; print(secrets.token_urlsafe(48))"` |
 | `ADMIN_BOOTSTRAP_PASSWORD` | Senha do usuário `admin`; criado apenas no primeiro boot se não existir |
+| `OPENAI_API_KEY` | Chave da OpenAI usada pelo chat do agente; sem ela, só a aba Atendimento fica indisponível |
 | `ALLOWED_ORIGINS` | *(opcional)* origens extras além de `https://ecomshield-platform.onrender.com` |
 
 > **Atenção:** sem `SECRET_KEY` fixo, o Render gera uma chave nova a cada reinicialização do contêiner, invalidando todos os tokens JWT ativos.
@@ -162,6 +163,9 @@ Com o servidor rodando localmente, acesse o frontend em <http://127.0.0.1:8000/>
 | `POST /classify` | Classifica texto com o modelo Bitext carregado na inicialização; exige JWT |
 | `POST /refunds/`, `GET /refunds/`, `GET /refunds/{id}` | Solicitações de reembolso vinculadas ao usuário |
 | `PATCH /refunds/{id}` | Atualização restrita ao administrador |
+| `POST /orders`, `GET /orders`, `GET /orders/{referencia}` | Pedidos do usuário autenticado; pedido de outra conta responde `404` |
+| `GET /faq?category=` | Políticas da loja por categoria; exige JWT |
+| `POST /agent/chat`, `GET /agent/messages`, `DELETE /agent/messages` | Chat do agente no painel; histórico por usuário no banco, limite por minuto e por dia, ferramentas somente de leitura |
 | `GET /health` | Estado básico da API, sem autenticação |
 
 Os schemas de entrada usam Pydantic com `extra="forbid"`, recusando campos não previstos. As consultas usam SQLModel/SQLAlchemy. Recursos por ID e listagens são verificados por usuário para mitigar BOLA/IDOR. Isso **não** substitui uma tabela real de pedidos: `order_id` em reembolsos é um identificador informado na solicitação, sem validação contra um catálogo de pedidos nesta versão.
