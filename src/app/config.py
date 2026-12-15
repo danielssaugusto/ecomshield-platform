@@ -19,9 +19,11 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     ADMIN_BOOTSTRAP_PASSWORD: str | None = None
 
-    # Agente de atendimento (sem a chave, só o chat fica indisponível)
+    # Agente de atendimento: basta uma das chaves; a do Gemini tem prioridade.
+    # Sem nenhuma, só o chat fica indisponível.
+    GEMINI_API_KEY: str | None = None
     OPENAI_API_KEY: str | None = None
-    AGENT_MODEL: str = "gpt-4.1-mini"
+    AGENT_MODEL: str | None = None
     AGENT_MESSAGES_PER_MINUTE: int = 10
     AGENT_MESSAGES_PER_DAY: int = 100
 
@@ -32,6 +34,15 @@ class Settings(BaseSettings):
         "http://localhost:8000",
         "https://ecomshield-platform.onrender.com",
     ]
+
+    @property
+    def agent_key(self) -> str | None:
+        return self.GEMINI_API_KEY or self.OPENAI_API_KEY
+
+    @property
+    def agent_model(self) -> str:
+        default = "gemini-3.1-flash-lite" if self.GEMINI_API_KEY else "gpt-4.1-mini"
+        return self.AGENT_MODEL or default
 
     model_config = {"env_file": ".env", "extra": "ignore"}
 

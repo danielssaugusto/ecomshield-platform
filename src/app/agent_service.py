@@ -47,9 +47,18 @@ class AgentContext:
     engine: Engine
 
 
+# O Gemini aceita a biblioteca da OpenAI por este endereço, via Chat Completions.
+GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+
+
 @lru_cache(maxsize=1)
 def _client() -> AsyncOpenAI:
-    return AsyncOpenAI(api_key=settings.OPENAI_API_KEY, timeout=30.0, max_retries=1)
+    return AsyncOpenAI(
+        api_key=settings.agent_key,
+        base_url=GEMINI_BASE_URL if settings.GEMINI_API_KEY else None,
+        timeout=30.0,
+        max_retries=1,
+    )
 
 
 @lru_cache(maxsize=1)
@@ -71,18 +80,17 @@ def _order(order: Order) -> dict:
 async def classify_customer_intent(text: str) -> str:
     """Classifica a intenção da mensagem original do cliente."""
     try:
-        result = await _client().responses.parse(
-            model=settings.AGENT_MODEL,
-            instructions=(
+        result = await _client().chat.completions.parse(
+            model=settings.agent_model,
+            messages=[{"role": "system", "content": (
                 "Classifique a intenção principal da mensagem de atendimento de e-commerce. "
                 "Use a intenção expressa, sem inventar fatos. Para acompanhar uma compra "
                 "específica, prefira track_order; para a lista de compras, order_history. "
                 "Para desistir de um pedido, prefira cancel_order; para mudar detalhes, change_order."
-            ),
-            input=text[:2_000],
-            text_format=_intent_schema(),
+            )}, {"role": "user", "content": text[:2_000]}],
+            response_format=_intent_schema(),
         )
-        return _json({"intent": result.output_parsed.intent})
+        return _json({"intent": result.choices[0].message.parsed.intent})
     except Exception:
         return _json({"error": "classificador_indisponivel"})
 
@@ -152,7 +160,7 @@ customer_agent = Agent[AgentContext](
         list_customer_refunds,
         lookup_faq_by_category,
     ],
-    model_settings=ModelSettings(max_tokens=600),
+    model_settings=ModelSettings(max_tokens=2_000),
 )
 
 
@@ -164,8 +172,10 @@ async def answer(history: list[dict], context: AgentContext) -> tuple[str, list[
         context=context,
         max_turns=6,
         run_config=RunConfig(
-            model=settings.AGENT_MODEL,
-            model_provider=OpenAIProvider(openai_client=_client()),
+            model=settings.agent_model,
+            model_provider=OpenAIProvider(
+                openai_client=_client(), use_responses=not settings.GEMINI_API_KEY
+            ),
             tracing_disabled=True,
         ),
     )
