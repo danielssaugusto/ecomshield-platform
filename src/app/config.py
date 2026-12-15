@@ -19,6 +19,12 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     ADMIN_BOOTSTRAP_PASSWORD: str | None = None
 
+    # Agente de atendimento (sem a chave, só o chat fica indisponível)
+    OPENAI_API_KEY: str | None = None
+    AGENT_MODEL: str = "gpt-4.1-mini"
+    AGENT_MESSAGES_PER_MINUTE: int = 10
+    AGENT_MESSAGES_PER_DAY: int = 100
+
     # CORS
     ALLOWED_ORIGINS: list[str] = [
         "http://localhost:3000",

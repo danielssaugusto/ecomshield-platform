@@ -13,6 +13,7 @@ from datetime import UTC, datetime
 from enum import Enum
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field as PydanticField, field_validator
+from sqlalchemy import UniqueConstraint
 from sqlmodel import Field, Relationship, SQLModel
 
 # ──────────────────────────────────────────────────────────
@@ -112,6 +113,37 @@ class RefundRequest(SQLModel, table=True):
 
     # Relationships
     user: User | None = Relationship(back_populates="refund_requests")
+
+
+class Order(SQLModel, table=True):
+    # pyrefly: ignore [bad-override]
+    __tablename__ = "orders"
+    # Única por cliente: um usuário não descobre referências de outro por conflito.
+    __table_args__ = (UniqueConstraint("user_id", "reference"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    user_id: int = Field(foreign_key="users.id", index=True)
+    reference: str = Field(max_length=64, index=True)
+    description: str
+    status: str = Field(default="created", max_length=32)
+    created_at: datetime = Field(
+        default_factory=lambda: datetime.now(UTC),
+    )
+
+
+class AgentMessage(SQLModel, table=True):
+    """Histórico do chat; fica no banco para sobreviver a reinícios do servidor."""
+
+    # pyrefly: ignore [bad-override]
+    __tablename__ = "agent_messages"
+
+    id: int | None = Field(default=None, primary_key=True)
+    user_id: int = Field(foreign_key="users.id", index=True)
+    role: str = Field(max_length=16)
+    content: str
+    created_at: datetime = Field(
+        default_factory=lambda: datetime.now(UTC),
+    )
 
 
 # ──────────────────────────────────────────────────────────
@@ -228,3 +260,66 @@ class RefundRequestUpdate(BaseModel):
         if value is None:
             raise ValueError("O campo não pode ser nulo")
         return value
+
+
+# ── Order ─────────────────────────────────────────────────
+
+class OrderCreate(BaseModel):
+    reference: str = PydanticField(
+        min_length=3, max_length=64, pattern=r"^[A-Za-z0-9_-]+$"
+    )
+    description: str = PydanticField(min_length=1, max_length=2_000)
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class OrderRead(BaseModel):
+    id: int
+    reference: str
+    description: str
+    status: str
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+# ── FAQ ───────────────────────────────────────────────────
+
+class FaqItem(BaseModel):
+    category: str
+    question: str
+    answer: str
+
+
+class FaqResponse(BaseModel):
+    category: str
+    items: list[FaqItem]
+
+
+# ── Agente ────────────────────────────────────────────────
+
+class AgentChatRequest(BaseModel):
+    message: str = PydanticField(min_length=1, max_length=2_000)
+
+    model_config = ConfigDict(extra="forbid")
+
+    @field_validator("message")
+    @classmethod
+    def reject_blank(cls, value):
+        if not value.strip():
+            raise ValueError("A mensagem não pode estar em branco")
+        return value.strip()
+
+
+class AgentMessageRead(BaseModel):
+    id: int
+    role: str
+    content: str
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class AgentChatResponse(BaseModel):
+    reply: str
+    tools: list[str]

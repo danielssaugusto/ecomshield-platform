@@ -43,6 +43,12 @@ tr:last-child td{border-bottom:0}
 .empty{padding:28px 8px;color:var(--mu);text-align:center}
 .note{border-left:3px solid var(--wn);padding:6px 12px;margin:0 0 18px;color:var(--mu);font-size:13.5px}
 .res{margin-top:14px;background:var(--in);border:1px solid var(--ln);border-radius:var(--r);padding:10px;font:12.5px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat{max-width:760px}.chat .sub{max-width:none}
+.log{height:min(52vh,520px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.msg{align-self:flex-start;max-width:80%;padding:9px 13px;border-radius:var(--r);background:var(--in);white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--ac);color:var(--acx)}
+.msg.wait{color:var(--mu)}
+.chat .cfg input{font-size:15px;padding:9px 11px}
 .pill{font-size:12.5px;color:var(--mu);display:inline-flex;align-items:center;gap:6px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--mu)}
 .dot.on{background:var(--ok)}.dot.off{background:var(--bd)}
@@ -73,6 +79,8 @@ const TABS={
  reviews:{t:'Avaliações',d:'Feedbacks de clientes vinculados à sua conta.',list:'/reviews/',create:{p:'/reviews/',t:'Nova avaliação',btn:'Enviar avaliação'}},
  predictions:{t:'Predições',d:'Consultas de intenção registradas pela API.',list:'/predictions/',create:{p:'/predictions/predict',t:'Nova predição',btn:'Registrar predição'},note:'O endpoint de predição ainda grava uma resposta placeholder: o classificador não está integrado à API.'},
  refunds:{t:'Reembolsos',d:'Solicitações de reembolso e o andamento de cada uma.',list:'/refunds/',create:{p:'/refunds/',t:'Solicitar reembolso',btn:'Solicitar reembolso'},edit:'/refunds/{refund_id}'},
+ orders:{t:'Pedidos',d:'Pedidos vinculados à sua conta.',list:'/orders',create:{p:'/orders',t:'Novo pedido',btn:'Cadastrar pedido'}},
+ agent:{t:'Atendimento',d:'Converse com o agente. Ele consulta seus pedidos, seus reembolsos e as políticas da loja.',list:'/agent/messages',chat:true},
  users:{t:'Usuários',d:'Contas cadastradas. Disponível para administradores.',list:'/users/',admin:true}
 };
 // Contratos usados pelo frontend quando o esquema público está desativado.
@@ -81,6 +89,7 @@ const FALLBACK_OPS={
  '/reviews/':{post:{requestBody:{content:{'application/json':{schema:{required:['product_name','review_text','overall_rating'],properties:{product_name:{title:'Produto',type:'string',minLength:1,maxLength:255},review_title:{title:'Título',type:'string',maxLength:255},review_text:{title:'Avaliação',type:'string',minLength:1,maxLength:10000},overall_rating:{title:'Nota',type:'integer',minimum:1,maximum:5},intent:{title:'Intenção',type:'string',maxLength:100},sentiment:{title:'Sentimento',type:'string',maxLength:50}}}}}}}},
  '/refunds/':{post:{requestBody:{content:{'application/json':{schema:{required:['order_id','reason','amount'],properties:{order_id:{title:'Pedido',type:'string',minLength:1,maxLength:100},reason:{title:'Motivo',type:'string',minLength:1,maxLength:2000},amount:{title:'Valor',type:'number',minimum:0}}}}}}}},
  '/refunds/{refund_id}':{patch:{requestBody:{content:{'application/json':{schema:{properties:{status:{title:'Status',type:'string',enum:['pending','approved','denied']},reason:{title:'Motivo',type:'string',minLength:1,maxLength:2000}}}}}}}},
+ '/orders':{post:{requestBody:{content:{'application/json':{schema:{required:['reference','description'],properties:{reference:{title:'Referência (ex.: PED-001)',type:'string',minLength:3,maxLength:64},description:{title:'Descrição',type:'string',minLength:1,maxLength:2000}}}}}}}},
  '/predictions/predict':{post:{}}
 };
 
@@ -89,7 +98,7 @@ async function api(path,{method='GET',json,form}={}){
  let body;if(json){h['Content-Type']='application/json';body=JSON.stringify(json)}if(form)body=new URLSearchParams(form);
  let r;try{r=await fetch(S.base+path,{method,headers:h,body})}catch(e){throw new Error(location.protocol==='file:'?'Não foi possível conectar via file://. Sirva a pasta frontend por HTTP (ex.: http://localhost:3000) para atender ao CORS (ALLOWED_ORIGINS).':'Não foi possível conectar à API. Confira a URL e se o endereço desta página está em ALLOWED_ORIGINS.')}
  const t=await r.text();let d;try{d=JSON.parse(t)}catch{d=t}
- if(r.status===429)throw new Error('Muitas tentativas de login. Aguarde '+(r.headers.get('Retry-After')||'60')+' segundos.');
+ if(r.status===429&&path==='/auth/token')throw new Error('Muitas tentativas de login. Aguarde '+(r.headers.get('Retry-After')||'60')+' segundos.');
  if(r.status===401&&S.token&&path!=='/auth/token'){logout();throw new Error('Sua sessão expirou. Entre novamente.')}
  if(!r.ok){const m=d&&d.detail;throw new Error(typeof m==='string'?m:Array.isArray(m)?m.map(x=>(x.loc||[]).slice(1).join('.')+': '+x.msg).join('; '):'Erro '+r.status)}
  return d}
@@ -162,6 +171,7 @@ function renderMain(){
  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;S.result=null;S.err='';renderMain();load()});
  paint()}
 function paint(){
+ if(TABS[S.tab].chat)return paintChat();
  const t=TABS[S.tab],c=t.create,op=c&&pathOp(c.p,'post'),sc=c&&bodySchema(c.p,'post');
  const formHtml=sc?`<form id="cf">${fields(sc)}<p class="err" id="cerr"></p><button class="btn">${c.btn}</button></form>`:op?`<form id="cf"><p class="sub" style="margin:0 0 12px">Este endpoint não requer parâmetros de entrada.</p><p class="err" id="cerr"></p><button class="btn">${c.btn}</button></form>`:'<p class="sub">Não encontrei o formato deste formulário no /openapi.json da API.</p>';
  $('#mn').innerHTML=`<h1>${t.t}</h1><p class="sub">${t.d}</p>${t.note?`<p class="note">${t.note}</p>`:''}${S.err?`<p class="err">${esc(S.err)}</p>`:''}
@@ -171,6 +181,19 @@ function paint(){
  if(f)f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.btn');b.disabled=true;
   try{S.result=await api(c.p,{method:'POST',json:sc?collect(f):undefined});S.err='';await load()}catch(x){$('#cerr').textContent=x.message;b.disabled=false}};
  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(S.data[+b.dataset.edit]))}
+const bubble=(who,x)=>`<div class="msg ${who==='user'?'me':''}">${esc(x)}</div>`;
+function paintChat(){
+ const t=TABS[S.tab],rows=Array.isArray(S.data)?S.data:[];
+ $('#mn').innerHTML=`<h1>${t.t}</h1><p class="sub">${t.d}</p><section class="panel chat"><div class="log" id="log" role="log" aria-live="polite">${rows.length?rows.map(r=>bubble(r.role,r.content)).join(''):'<div class="empty">Escreva sua primeira mensagem. Exemplo: “Onde está meu pedido PED-001?”</div>'}</div>
+ <p class="err" id="cerr">${esc(S.err)}</p><form id="chf" class="cfg"><input name="m" maxlength="2000" required autocomplete="off" aria-label="Mensagem" placeholder="Escreva sua mensagem"><button class="btn">Enviar</button></form>
+ <p class="sub" style="margin:12px 0 0;font-size:13px">As mensagens são processadas pela OpenAI. Não envie senhas nem dados de cartão. <button type="button" class="btn ghost" id="clr">Apagar conversa</button></p></section>`;
+ const log=$('#log'),f=$('#chf'),b=f.querySelector('.btn'),end=()=>{log.scrollTop=log.scrollHeight};end();
+ $('#clr').onclick=async()=>{try{await api('/agent/messages',{method:'DELETE'});S.err='';await load()}catch(x){$('#cerr').textContent=x.message}};
+ f.onsubmit=async e=>{e.preventDefault();const m=f.m.value.trim();if(!m||b.disabled)return;
+  b.disabled=true;$('#clr').disabled=true;$('#cerr').textContent='';const em=log.querySelector('.empty');if(em)em.remove();
+  log.insertAdjacentHTML('beforeend',bubble('user',m)+'<div class="msg wait">Digitando…</div>');f.m.value='';end();
+  try{await api('/agent/chat',{method:'POST',json:{message:m}});S.err='';if(S.tab==='agent'){await load();const n=$('#chf');if(n)n.m.focus()}}
+  catch(x){if(!log.isConnected)return;log.querySelector('.wait').remove();log.lastElementChild.remove();f.m.value=m;$('#cerr').textContent=x.message;b.disabled=false;$('#clr').disabled=false}}}
 function edit(row){
  const sc=bodySchema(TABS[S.tab].edit,'patch'),d=$('#dlg');
  d.innerHTML=`<h2 style="margin-top:0;font-size:17px">Atualizar reembolso ${esc(row.id)}</h2>${sc?`<form id="ef">${fields(sc)}<p class="err" id="eerr"></p><div class="row"><button type="button" class="btn ghost" id="cx">Cancelar</button><button class="btn">Salvar alterações</button></div></form>`:'<p>Formato de atualização não encontrado no /openapi.json.</p>'}`;
