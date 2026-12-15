@@ -59,10 +59,10 @@ async def chat(
     session: Session = Depends(get_session),
     current_user: User = Depends(get_current_user),
 ):
-    if not settings.OPENAI_API_KEY:
+    if not settings.agent_key:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Agente indisponível: configure OPENAI_API_KEY no servidor",
+            detail="Agente indisponível: configure GEMINI_API_KEY ou OPENAI_API_KEY no servidor",
         )
     user_id = current_user.id
     minute_limiter.hit(str(user_id), "Muitas mensagens seguidas. Aguarde um minuto.")

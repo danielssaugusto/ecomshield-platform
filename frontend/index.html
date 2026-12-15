@@ -186,7 +186,7 @@ function paintChat(){
  const t=TABS[S.tab],rows=Array.isArray(S.data)?S.data:[];
  $('#mn').innerHTML=`<h1>${t.t}</h1><p class="sub">${t.d}</p><section class="panel chat"><div class="log" id="log" role="log" aria-live="polite">${rows.length?rows.map(r=>bubble(r.role,r.content)).join(''):'<div class="empty">Escreva sua primeira mensagem. Exemplo: “Onde está meu pedido PED-001?”</div>'}</div>
  <p class="err" id="cerr">${esc(S.err)}</p><form id="chf" class="cfg"><input name="m" maxlength="2000" required autocomplete="off" aria-label="Mensagem" placeholder="Escreva sua mensagem"><button class="btn">Enviar</button></form>
- <p class="sub" style="margin:12px 0 0;font-size:13px">As mensagens são processadas pela OpenAI. Não envie senhas nem dados de cartão. <button type="button" class="btn ghost" id="clr">Apagar conversa</button></p></section>`;
+ <p class="sub" style="margin:12px 0 0;font-size:13px">As mensagens são processadas por um modelo de IA externo. Não envie senhas nem dados pessoais. <button type="button" class="btn ghost" id="clr">Apagar conversa</button></p></section>`;
  const log=$('#log'),f=$('#chf'),b=f.querySelector('.btn'),end=()=>{log.scrollTop=log.scrollHeight};end();
  $('#clr').onclick=async()=>{try{await api('/agent/messages',{method:'DELETE'});S.err='';await load()}catch(x){$('#cerr').textContent=x.message}};
  f.onsubmit=async e=>{e.preventDefault();const m=f.m.value.trim();if(!m||b.disabled)return;

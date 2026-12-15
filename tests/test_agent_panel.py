@@ -35,6 +35,8 @@ def env(monkeypatch):
 
     app.dependency_overrides[get_session] = override
     monkeypatch.setattr(settings, "OPENAI_API_KEY", "test-key")
+    monkeypatch.setattr(settings, "GEMINI_API_KEY", None)
+    monkeypatch.setattr(settings, "AGENT_MODEL", None)
     agent_router.minute_limiter.reset()
     agent_router.day_limiter.reset()
     yield TestClient(app), engine
@@ -126,6 +128,13 @@ def test_chat_failures_are_controlled(env, monkeypatch):
     assert response.status_code == 502 and "segredo" not in response.text
     assert client.get("/agent/messages", headers=auth("ana")).json() == []
     assert client.post("/agent/chat", json={"message": "  "}, headers=auth("ana")).status_code == 422
+    assert settings.agent_model == "gpt-4.1-mini"
+    monkeypatch.setattr(settings, "GEMINI_API_KEY", "gemini-key")
+    assert (settings.agent_key, settings.agent_model) == ("gemini-key", "gemini-3.1-flash-lite")
+    agent_service._client.cache_clear()
+    assert "generativelanguage.googleapis.com" in str(agent_service._client().base_url)
+    agent_service._client.cache_clear()
+    monkeypatch.setattr(settings, "GEMINI_API_KEY", None)
     monkeypatch.setattr(settings, "OPENAI_API_KEY", None)
     assert client.post("/agent/chat", json={"message": "oi"}, headers=auth("ana")).status_code == 503
 

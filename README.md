@@ -128,7 +128,7 @@ Acesse **Dashboard → seu serviço → Environment → Add Environment Variable
 | `DATABASE_URL` | URL do PostgreSQL (ex.: instância Render Postgres) |
 | `SECRET_KEY` | Chave JWT persistente — gere com `python3 -c "import secrets; print(secrets.token_urlsafe(48))"` |
 | `ADMIN_BOOTSTRAP_PASSWORD` | Senha do usuário `admin`; criado apenas no primeiro boot se não existir |
-| `OPENAI_API_KEY` | Chave da OpenAI usada pelo chat do agente; sem ela, só a aba Atendimento fica indisponível |
+| `GEMINI_API_KEY` ou `OPENAI_API_KEY` | Chave usada pelo chat do agente (a do Gemini tem prioridade); sem nenhuma, só a aba Atendimento fica indisponível |
 | `ALLOWED_ORIGINS` | *(opcional)* origens extras além de `https://ecomshield-platform.onrender.com` |
 
 > **Atenção:** sem `SECRET_KEY` fixo, o Render gera uma chave nova a cada reinicialização do contêiner, invalidando todos os tokens JWT ativos.
